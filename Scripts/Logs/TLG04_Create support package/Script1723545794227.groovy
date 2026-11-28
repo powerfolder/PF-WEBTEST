@@ -40,8 +40,6 @@ WebUI.scrollToElement(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Lo
 
 WebUI.click(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Logs'))
 
-// Support Package is now inside the diagnostics dropdown menu (logs.vm:58-76). Open the dropdown-toggle
-// first so the #logs_create_support link becomes visible/clickable.
 WebDriver drv = DriverFactory.getWebDriver()
 WebElement diagToggle = new WebDriverWait(drv, java.time.Duration.ofSeconds(15)).until(
     ExpectedConditions.elementToBeClickable(By.xpath("//table[@id='logs_table']//*[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ') and .//*[@data-tooltip='tooltip_diagnostics']]")))

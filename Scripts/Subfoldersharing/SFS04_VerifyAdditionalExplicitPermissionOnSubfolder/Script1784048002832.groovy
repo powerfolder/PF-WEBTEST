@@ -24,12 +24,6 @@ import com.kms.katalon.core.webui.driver.DriverFactory
 import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 
-/*
- * Subfolder Sharing spec, section 1.1 ("zusaetzliche Berechtigungen"): a user invited directly on a
- * subfolder (while inheritance stays intact) gets access to that subfolder only - the parent
- * top-level folder, which was never shared with this user, must stay invisible to them.
- */
-
 // create the account that will only ever be invited to the subfolder (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail

@@ -19,7 +19,6 @@ import org.openqa.selenium.Keys as Keys
 
 WebUI.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
 
-// Scroll to the Recent Warnings section on the admin dashboard (dashboard.vm:253-286).
 TestObject logsHeader = new TestObject().addProperty('xpath', com.kms.katalon.core.testobject.ConditionType.EQUALS, "//h2[@id='dashboard_logs_label']")
 
 WebUI.scrollToElement(logsHeader, 5)

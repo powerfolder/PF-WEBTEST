@@ -24,14 +24,6 @@ import login.LoginHelper as LoginHelper
 import helpers.WindowTitle as WindowTitle
 import folder.FolderName as FolderName
 
-// Builds its own two-account scenario (via the admin account, same flow as
-// Test Cases/Accounts/Edit_Account/pre_test/Create_Account) instead of relying on the
-// pre-provisioned GlobalVariable.userName2/userName3 that TSF10 depends on. Account B
-// shares a folder with Account A, then Account A scans the pending-invitation dialog
-// (#pica_invitation_dialog, templates/picasso/dialogs/invitation.vm) before accepting.
-//
-// NOTE: this creates two throwaway accounts on every run (no cleanup) - same as most
-// other multi-account test cases in this project.
 WebUI.openBrowser(GlobalVariable.URL)
 
 WebUI.maximizeWindow()

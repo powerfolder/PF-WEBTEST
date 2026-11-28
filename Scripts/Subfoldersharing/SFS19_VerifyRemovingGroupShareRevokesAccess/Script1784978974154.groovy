@@ -26,12 +26,6 @@ import helpers.LocalizedText as LocalizedText
 import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 
-/*
- * Subfolder Sharing spec, section 4.2 ("Aendern oder Entfernen von Berechtigungen") for GROUPS:
- * removing a group's explicit permission via the row-level "Remove" action must revoke access for
- * all of its members - checked at both the subfolder and the sub-subfolder level.
- */
-
 // create a group with one member account (also logs in as admin); sets
 // GlobalVariable.userName (member email) and GlobalVariable.GroupName
 WebUI.callTestCase(findTestCase('Groups/Pre_test/add member'), [:], FailureHandling.STOP_ON_FAILURE)

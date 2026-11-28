@@ -28,11 +28,6 @@ import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 import group.GroupName as GroupName
 
-// Group C / PFS-5510: group "Child" gets nested under group "Parent" (added as a subgroup on
-// Parent's own Members tab - the dedicated "Parents" tab is present in the DOM but deliberately
-// hidden, per PF-PRO commit 07861f9ca2). SubA is then shared only with Parent; the member is only
-// ever a direct member of Child, never of Parent and never granted anything on SubA directly.
-
 WebUI.callTestCase(findTestCase('Groups/Pre_test/add member'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userName
 String childGroupName = GlobalVariable.GroupName

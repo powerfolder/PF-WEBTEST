@@ -27,25 +27,6 @@ import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 import group.GroupName as GroupName
 
-/*
- * Subfolder Sharing spec, section 1.1/2.0 for GROUPS: Group A gets an explicit share on the
- * SUBFOLDER, Group B gets an explicit share on the SUB-SUBFOLDER nested inside it. Mirrors SFS13,
- * but with groups instead of individual accounts - group shares apply immediately (no invitation
- * to accept, see SFS16).
- *
- *   TopFolder (not shared)
- *   `-- Subfolder            -> explicit Group A
- *       `-- SubSubfolder     -> explicit Group B (+ inherited from Group A via Subfolder)
- *
- * Expected:
- *   Group A's member: sees Subfolder (explicit) and SubSubfolder (inherited), NOT TopFolder
- *   Group B's member: sees SubSubfolder (explicit) only, NOT Subfolder, NOT TopFolder
- *
- * Only one call to Groups/Pre_test/add member is possible per script (it re-opens the browser via
- * the admin login pretest internally), so Group B and its member are created manually here,
- * mirroring that pretest's own steps.
- */
-
 // create Group A with member A (also logs in as admin); sets GlobalVariable.userName (member A
 // email) and GlobalVariable.GroupName (Group A)
 WebUI.callTestCase(findTestCase('Groups/Pre_test/add member'), [:], FailureHandling.STOP_ON_FAILURE)

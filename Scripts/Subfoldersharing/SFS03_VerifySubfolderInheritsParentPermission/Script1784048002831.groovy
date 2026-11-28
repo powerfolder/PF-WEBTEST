@@ -26,18 +26,6 @@ import helpers.LocalizedText as LocalizedText
 import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 
-/*
- * Subfolder Sharing spec, section 1.1/2.0: a subfolder created inside a shared top-level folder
- * automatically inherits the top-level folder's permissions - a member of the parent gets access
- * to the subfolder without being invited a second time, and the share dialog marks that access as
- * "(inherited)". This test verifies both the admin-facing UI and the invited user's real access.
- *
- * Note: the "(inherited)" tag is only rendered for CONFIRMED members (renderWithPermission in
- * share.js); a still-pending invitation is rendered plainly (renderInvitation has no inherited
- * marker at all). So the member must accept the top-level folder invitation BEFORE the subfolder
- * is created and its share dialog is checked, otherwise the tag is never shown.
- */
-
 // create the account that will receive access only via inheritance (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail

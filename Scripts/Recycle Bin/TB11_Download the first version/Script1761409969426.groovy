@@ -44,10 +44,6 @@ WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Pag
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/button_Yes'))
 
-// Poll every 500ms: force-close the confirmation dialog if it is (or becomes) .show.
-// Handles the race where BS5 fade-in has not yet added the .show class when we first try to close,
-// so we retry until it stays closed. setOkHandler runs (delete succeeds) but BS5 data-bs-dismiss
-// sometimes fails to fire in this Picasso build.
 new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(15)).until { drv ->
     def js = (org.openqa.selenium.JavascriptExecutor) drv
     js.executeScript("var d = document.getElementById('pica_confirmation_dialog');" +
@@ -101,10 +97,6 @@ WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Pag
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/button_Yes'))
 
-// Poll every 500ms: force-close the confirmation dialog if it is (or becomes) .show.
-// Handles the race where BS5 fade-in has not yet added the .show class when we first try to close,
-// so we retry until it stays closed. setOkHandler runs (delete succeeds) but BS5 data-bs-dismiss
-// sometimes fails to fire in this Picasso build.
 new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(15)).until { drv ->
     def js = (org.openqa.selenium.JavascriptExecutor) drv
     js.executeScript("var d = document.getElementById('pica_confirmation_dialog');" +
@@ -156,10 +148,6 @@ WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Pag
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/button_Yes'))
 
-// Poll every 500ms: force-close the confirmation dialog if it is (or becomes) .show.
-// Handles the race where BS5 fade-in has not yet added the .show class when we first try to close,
-// so we retry until it stays closed. setOkHandler runs (delete succeeds) but BS5 data-bs-dismiss
-// sometimes fails to fire in this Picasso build.
 new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(15)).until { drv ->
     def js = (org.openqa.selenium.JavascriptExecutor) drv
     js.executeScript("var d = document.getElementById('pica_confirmation_dialog');" +
@@ -211,10 +199,6 @@ WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Pag
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/button_Yes'))
 
-// Poll every 500ms: force-close the confirmation dialog if it is (or becomes) .show.
-// Handles the race where BS5 fade-in has not yet added the .show class when we first try to close,
-// so we retry until it stays closed. setOkHandler runs (delete succeeds) but BS5 data-bs-dismiss
-// sometimes fails to fire in this Picasso build.
 new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(15)).until { drv ->
     def js = (org.openqa.selenium.JavascriptExecutor) drv
     js.executeScript("var d = document.getElementById('pica_confirmation_dialog');" +

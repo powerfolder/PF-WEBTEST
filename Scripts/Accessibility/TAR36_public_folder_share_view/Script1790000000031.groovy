@@ -81,7 +81,6 @@ WebElement btn1 = findShareButton(folderName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
-// The share icon in the Links table opens the public folder share view (public.vm) in a new window.
 WebUI.switchToWindowIndex(1)
 
 WebUI.delay(3)
