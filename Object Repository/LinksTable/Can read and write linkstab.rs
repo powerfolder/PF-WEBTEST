@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@id=&quot;pica_link_dialog&quot;]/div/div/div[2]/div[3]/label</value>
+         <value>//div[@id='pica_link_dialog']//label[.//input[@id='pica_link_read_write']]</value>
       </entry>
       <entry>
          <key>BASIC</key>

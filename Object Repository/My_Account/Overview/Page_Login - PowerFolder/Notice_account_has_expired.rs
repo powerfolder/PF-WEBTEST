@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div</value>
+         <value>//*[@id='pica_form_alert_text' or contains(concat(' ',normalize-space(@class),' '),' pica-notification-box ')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

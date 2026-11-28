@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[5]/div/div/div[3]/button</value>
+         <value>//div[@id='pica_download_limit_reached_dialog']//div[contains(concat(' ',normalize-space(@class),' '),' modal-footer ')]/button</value>
       </entry>
       <entry>
          <key>CSS</key>

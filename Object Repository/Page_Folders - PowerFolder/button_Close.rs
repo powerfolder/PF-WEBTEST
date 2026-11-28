@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>(//button[@type='button'])[8]</value>
+         <value>//div[@id='pica_share_dialog']//div[contains(concat(' ',normalize-space(@class),' '),' modal-footer ')]/button[contains(concat(' ',normalize-space(@class),' '),' btn-primary ')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
