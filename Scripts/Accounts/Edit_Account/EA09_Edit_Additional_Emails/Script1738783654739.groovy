@@ -85,7 +85,7 @@ WebElement findAccount(String searchKey) {
     // Suche in mehreren Feldern: data-search-keys (= [username, OID]), Link-Title (= getUserName())
     // und Link-Text (= getName(), i.d.R. "Vorname Nachname"). Der angezeigte Name in der UI
     // basiert auf First+Last Name — daher ist hier i.d.R. GlobalVariable.userName (firstName) zu uebergeben.
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//a[contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//*[self::a or self::button][contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

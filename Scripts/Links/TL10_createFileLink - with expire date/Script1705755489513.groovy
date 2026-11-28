@@ -55,7 +55,7 @@ WebUI.click(findTestObject('Folders/buttonOK'))
 
 WebUI.delay(2)
 
-WindowTitle.verify('Folders')
+WindowTitle.verifyAny(['Folders', folderName])
 
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 

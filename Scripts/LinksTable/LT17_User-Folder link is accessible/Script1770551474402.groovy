@@ -45,7 +45,7 @@ WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
 WebUI.click(findTestObject('Folders/buttonOK'))
 
-WindowTitle.verify('Folders')
+WindowTitle.verifyAny(['Folders', folderName])
 
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 

@@ -23,7 +23,7 @@ WebElement btn = findAccount(emailId)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn))
 
-WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/a_Edit_m'))
+WebUI.click(findTestObject('Accounts/Edit_Accounts - PowerFolder/Edit_account'))
 
 WebUI.click(findTestObject('Accounts/ClickOnAvatar'))
 
@@ -47,7 +47,7 @@ WebElement btn1 = findAccount(emailId)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
-WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/a_Edit_m'))
+WebUI.click(findTestObject('Accounts/Edit_Accounts - PowerFolder/Edit_account'))
 
 WebUI.click(findTestObject('Accounts/ClickOnAvatar'))
 
@@ -63,6 +63,6 @@ WebElement findAccount(String searchKey) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//a[contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//*[self::a or self::button][contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }

@@ -168,7 +168,7 @@ WebUI.closeBrowser()
 
 WebElement findGroup(String groupName) {
     WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"))
+    return driver.findElement(By.xpath("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"))
 }
 
 WebElement findFolder(String name) {

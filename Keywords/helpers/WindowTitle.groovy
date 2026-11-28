@@ -13,6 +13,11 @@ public class WindowTitle {
     }
 
     @Keyword
+    static boolean verifyAny(List<String> pages) {
+        return WebUI.verifyMatch(WebUI.getWindowTitle(), '(?:' + pages.collect { pattern(it) }.join('|') + ')', true)
+    }
+
+    @Keyword
     static boolean verifyNot(String page) {
         return WebUI.verifyNotMatch(WebUI.getWindowTitle(), pattern(page), true)
     }

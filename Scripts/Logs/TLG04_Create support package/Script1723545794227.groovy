@@ -61,10 +61,10 @@ WebUI.delay(5)
 // Nom du fichier à rechercher
 String DocName = 'Default.config'
 
-FolderFinder.findElement('//body/div[1]/div[2]/table/tbody/tr[1]')
+FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]')
 
 if (DriverFactory.getWebDriver().findElements(By.xpath(docXpath(DocName))).isEmpty()) {
-    WebElement serverFolder = FolderFinder.findElement('//body/div[1]/div[2]/table/tbody/tr[1]/td[2]//a')
+    WebElement serverFolder = FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]/td[2]//a')
 
     WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(serverFolder))
 }
@@ -87,6 +87,6 @@ WebElement findDoc(String DocName) {
 }
 
 String docXpath(String DocName) {
-    return String.format('//body/div[1]/div[2]/table/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', DocName)
+    return String.format('//table[@id=\'filelink_table\']/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', DocName)
 }
 

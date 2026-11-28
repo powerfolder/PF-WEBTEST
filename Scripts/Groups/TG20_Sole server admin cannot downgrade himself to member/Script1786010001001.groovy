@@ -198,6 +198,6 @@ WebElement findGroup(String groupName) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='groups_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"
+    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }

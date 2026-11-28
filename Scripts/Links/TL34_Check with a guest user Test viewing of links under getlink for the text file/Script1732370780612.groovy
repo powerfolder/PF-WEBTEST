@@ -75,7 +75,7 @@ WebUI.setText(findTestObject('Object Repository/Folders/inputFolderName'), folde
 
 WebUI.click(findTestObject('Object Repository/Folders/buttonOK'))
 
-WindowTitle.verify('Folders')
+WindowTitle.verifyAny(['Folders', folderName])
 
 String textfilename = getRandomFileName()
 

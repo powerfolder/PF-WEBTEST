@@ -121,7 +121,7 @@ WebUI.verifyElementNotPresent(uploadedFilePresent, 10)
 
 String forcedDirName = 'SFS26_Denied_' + RandomStringUtils.randomAlphanumeric(6)
 
-WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > a').click()", null)
+WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > :is(a, button)').click()", null)
 WebUI.waitForElementVisible(findTestObject('Folders/inputFolderName'), 5)
 forcedDirName = FolderName.withSuffix(forcedDirName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), forcedDirName)
@@ -145,7 +145,7 @@ try {
 WebUI.verifyEqual(suspiciousConsoleEntries.isEmpty(), false)
 
 WebElement docRowToggle = WebUI.findWebElement(findTestObject('file_objects/document/Page_Open - PowerFolder/file_manage'), 5)
-WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('a.dropdown-toggle').click()", Arrays.asList(docRowToggle))
+WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('.dropdown-toggle').click()", Arrays.asList(docRowToggle))
 WebUI.delay(1)
 
 TestObject rowRenameOption = new TestObject()

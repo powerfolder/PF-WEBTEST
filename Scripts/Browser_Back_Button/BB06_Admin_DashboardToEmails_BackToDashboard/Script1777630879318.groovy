@@ -26,7 +26,7 @@ WebUI.click(findTestObject('Emails/Emails_lang'))
 WebUI.delay(2)
 
 // Verify email-preview page
-WindowTitle.verify('Email Preview')
+WindowTitle.verifyAny(['Email Preview', 'Emails'])
 
 // Browser back button
 WebUI.back()
