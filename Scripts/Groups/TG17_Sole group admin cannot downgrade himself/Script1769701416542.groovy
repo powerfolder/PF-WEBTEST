@@ -132,9 +132,45 @@ WebUiBuiltInKeywords.click(findTestObject('Groups/Page_Groups - PowerFolder/butt
 new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
     ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
 
+WebUI.refresh()
+
+WebUI.delay(3)
+
+WebUI.setText(findTestObject('Groups/Search group'), groupName)
+
 WebUI.delay(2)
 
-WebUI.delay(300)
+WebElement btnCreator = findGroup(groupName)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(btnCreator))
+
+WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/a_Edit_m'))
+
+WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/a_Members'))
+
+def creatorRowXpath = "//div[@id='pica_group_accounts']//table//tr[@data-userdata and not(contains(@data-userdata,'" + userLocalPart + "'))]"
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
+    ExpectedConditions.elementToBeClickable(By.xpath(creatorRowXpath + "//button[contains(@class,'dropdown-toggle')]")))
+
+driver.findElement(By.xpath(creatorRowXpath + "//button[contains(@class,'dropdown-toggle')]")).click()
+
+def removeOptionXpath = "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[last()]/*[self::a or self::button]"
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
+    ExpectedConditions.elementToBeClickable(By.xpath(removeOptionXpath)))
+
+driver.findElement(By.xpath(removeOptionXpath)).click()
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath(creatorRowXpath)))
+
+WebUiBuiltInKeywords.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Save'))
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
+
+WebUI.delay(5)
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 

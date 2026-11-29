@@ -111,9 +111,24 @@ WebUiBuiltInKeywords.click(findTestObject('file_objects/document/span_paste/span
 
 WebUiBuiltInKeywords.delay(2)
 
-// Vérifier que DocName n'est plus présent dans le tableau après le déplacement 
-List<WebElement> items = findElementsInXPath(('//*[@id=\'files_files_table\']/tbody//span[contains(text(), \'' + DocName) + 
-    '\')]')
+String docXPath = ('//*[@id=\'files_files_table\']/tbody//span[contains(text(), \'' + DocName) + '\')]'
+
+assert !(findElementsInXPath(docXPath).isEmpty())
+
+WebElement subFolder1 = findFolder(folderName1)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(subFolder1))
+
+WebUiBuiltInKeywords.delay(2)
+
+WebElement subFolder2 = findFolder(folderName2)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(subFolder2))
+
+WebUiBuiltInKeywords.delay(2)
+
+// Vérifier que DocName n'est plus présent dans le tableau après le déplacement
+List<WebElement> items = findElementsInXPath(docXPath)
 
 assert items.isEmpty()
 
