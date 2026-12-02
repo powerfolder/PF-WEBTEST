@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>(//div[@id='pica_group_accounts']//ul[contains(@class,'pica-taginput-dropdown')]/li)[1]/a</value>
+         <value>(//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' pica-taginput-dropdown ')]/li[not(contains(concat(' ',normalize-space(@class),' '),' pica-taginput-dropdown-fixed '))])[1]/a</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
