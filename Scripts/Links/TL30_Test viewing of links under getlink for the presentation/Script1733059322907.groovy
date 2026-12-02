@@ -80,6 +80,6 @@ WebUI.closeBrowser( ///////////////////////////////////////////////////// Métho
 WebElement findLinksButton(String pdfFileName) {
     WebDriver driver = DriverFactory.getWebDriver()
 
-    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + pdfFileName) + '\')]/td[7]/*[self::a or self::button]/span'))
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + pdfFileName) + '\')]//button[contains(concat(\' \',normalize-space(@class),\' \'),\' pica-action-link \')]'))
 }
 

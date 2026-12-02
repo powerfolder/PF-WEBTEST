@@ -83,7 +83,7 @@ WebUI.click(findTestObject('LinksTable/close links config button'))
 
 WebUI.click(findTestObject('Links/Page_Dashboard - PowerFolder/lang_Links'))
 
-WebElement btn1 = findShareButton(folderName)
+WebElement btn1 = findVisitButton(folderName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
@@ -112,6 +112,12 @@ WebElement findShareButton(String fileName) {
     WebDriver driver = DriverFactory.getWebDriver()
 
     return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]/td[7]/*[self::a or self::button]/span'))
+}
+
+WebElement findVisitButton(String fileName) {
+    WebDriver driver = DriverFactory.getWebDriver()
+
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]//button[contains(concat(\' \',normalize-space(@class),\' \'),\' pica-action-link \')]'))
 }
 
 WebElement findLink(String documentname) {
