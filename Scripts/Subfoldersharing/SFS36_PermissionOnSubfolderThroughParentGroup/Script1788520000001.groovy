@@ -1,5 +1,6 @@
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+import folder.FolderFinder as FolderFinder
 import internal.GlobalVariable as GlobalVariable
 import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
@@ -39,6 +40,9 @@ parentGroupName = GroupName.withSuffix(parentGroupName)
 WebUI.setText(findTestObject('Groups/Page_Groups - PowerFolder/input_Organizations_pica_group_name'), parentGroupName)
 WebUI.setText(findTestObject('Groups/Page_Groups - PowerFolder/textarea_Organizations_pica_group_notes'), 'create group')
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Save'))
+new WebDriverWait(DriverFactory.getWebDriver(), java.time.Duration.ofSeconds(30)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
+WebUI.delay(3)
 WebUI.refresh()
 WebUI.delay(3)
 
@@ -162,8 +166,7 @@ WebUI.verifyEqual(suspiciousConsoleEntries.isEmpty(), true)
 WebUI.closeBrowser()
 
 WebElement findGroup(String groupName) {
-    WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"))
+    return FolderFinder.findElement("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span", 30)
 }
 
 WebElement findFolder(String name) {

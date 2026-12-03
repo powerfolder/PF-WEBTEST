@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//th[7]/div/*[self::a or self::button]/span</value>
+         <value>//table[@id='storages_table']//div[contains(concat(' ',normalize-space(@class),' '),' pica-vmtable-toggle ')]/button[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

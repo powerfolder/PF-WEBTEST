@@ -36,7 +36,7 @@ WebUI.click(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder
 WebUI.click(findTestObject('Storage/Page_Storage - PowerFolder/a_Delete_pica-glyph-box'))
 
 WebUI.setText(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/input_Create a new Storage_pencil'),
-	storageName1)
+	'C:\\temp\\' + storageName1)
 
 WebUI.click(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/button_Ok'))
 
@@ -45,7 +45,7 @@ WebUI.delay(2)
 WebUI.click(findTestObject('Storage/Page_Storage - PowerFolder/a_Delete_pica-glyph-box'))
 
 WebUI.setText(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/input_Create a new Storage_pencil'),
-	storageName2)
+	'C:\\temp\\' + storageName2)
 
 WebUI.click(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/button_Ok'))
 
