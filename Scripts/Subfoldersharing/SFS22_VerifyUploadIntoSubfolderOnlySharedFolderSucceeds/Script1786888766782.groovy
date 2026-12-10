@@ -25,19 +25,6 @@ import helpers.LocalizedText as LocalizedText
 import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 
-/*
- * Scenario "Group B - access of a subfolder-only user": upload a file into the shared subfolder.
- *
- * Regression: uploading into a subfolder that a user only has access to via a direct share on the
- * SUBFOLDER itself (no permission on the top folder) was previously denied with HTTP 403, because
- * the storage precheck evaluated the TOP FOLDER's permission instead of the subfolder's own one.
- *
- * Precondition: SubA shared with the second account as READ_WRITE; no permission on the top folder.
- * Steps: log in as the second account, open SubA, upload a file.
- * Expected: the upload succeeds and the file is listed afterwards; no permission error appears,
- * neither in the upload dialog nor in the browser console.
- */
-
 // create the account that will only ever have READ_WRITE access to SubA (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail

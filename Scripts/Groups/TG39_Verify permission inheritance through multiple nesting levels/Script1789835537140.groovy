@@ -274,7 +274,7 @@ void changeFolderPermission(String folderName, String permission) {
 	 * Attendre que le menu visible porte la classe show.
 	 */
     WebElement permissionOption = wait.until({ 
-            List<WebElement> options = permissionContainer.findElements(By.cssSelector('ul.dropdown-menu.show ' + 'a[data-dropdown-group=\'permission\']'))
+            List<WebElement> options = permissionContainer.findElements(By.cssSelector('ul.dropdown-menu.show ' + '[data-dropdown-group=\'permission\']'))
 
             return options.find({ WebElement option ->
                     option.isDisplayed() && (option.getText().trim() == permission)

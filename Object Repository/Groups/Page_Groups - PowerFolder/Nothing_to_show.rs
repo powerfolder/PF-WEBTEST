@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div/div/main/div[2]/div/div/div[2]/div[3]/div[2]/table/tbody/tr/td</value>
+         <value>//div[@id='pica_group_folders']//table[contains(concat(' ',normalize-space(@class),' '),' pica-inputlist-table ')]/tbody/tr[contains(concat(' ',normalize-space(@class),' '),' pica-table-empty ')]/td</value>
       </entry>
       <entry>
          <key>BASIC</key>

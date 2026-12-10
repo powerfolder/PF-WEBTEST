@@ -121,7 +121,7 @@ WebUI.verifyElementNotPresent(uploadedFilePresent, 10)
 
 String forcedDirName = 'SFS26_Denied_' + RandomStringUtils.randomAlphanumeric(6)
 
-WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > a').click()", null)
+WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > :is(a, button)').click()", null)
 WebUI.waitForElementVisible(findTestObject('Folders/inputFolderName'), 5)
 forcedDirName = FolderName.withSuffix(forcedDirName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), forcedDirName)
@@ -145,23 +145,23 @@ try {
 WebUI.verifyEqual(suspiciousConsoleEntries.isEmpty(), false)
 
 WebElement docRowToggle = WebUI.findWebElement(findTestObject('file_objects/document/Page_Open - PowerFolder/file_manage'), 5)
-WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('a.dropdown-toggle').click()", Arrays.asList(docRowToggle))
+WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('.dropdown-toggle').click()", Arrays.asList(docRowToggle))
 WebUI.delay(1)
 
 TestObject rowRenameOption = new TestObject()
-rowRenameOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-rename ')]")
+rowRenameOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-rename ')]")
 WebUI.verifyElementNotPresent(rowRenameOption, 5)
 
 TestObject rowCutOption = new TestObject()
-rowCutOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-cut ')]")
+rowCutOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-cut ')]")
 WebUI.verifyElementNotPresent(rowCutOption, 5)
 
 TestObject rowDeleteOption = new TestObject()
-rowDeleteOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-delete ')]")
+rowDeleteOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-delete ')]")
 WebUI.verifyElementNotPresent(rowDeleteOption, 5)
 
 TestObject rowDownloadOption = new TestObject()
-rowDownloadOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-download ')]")
+rowDownloadOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-download ')]")
 WebUI.verifyElementPresent(rowDownloadOption, 5)
 
 WebUI.closeBrowser()

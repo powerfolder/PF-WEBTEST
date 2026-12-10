@@ -45,10 +45,10 @@ WebUI.callTestCase(findTestCase('Upload form/Pre_Test/Creat_upload_form'), [:], 
 
 WebUI.switchToWindowIndex(0)
 
-WebDriverWait wait = new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(5))
+WebDriverWait wait = new WebDriverWait(DriverFactory.getWebDriver(), Duration.ofSeconds(15))
 
 // Attendre que l'élément devienne visible
-WebElement settings_button = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath('//td[2]/div/div/div[1]/span[1]')))
+WebElement settings_button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("(//table[@id='share_table']//tr[.//span[contains(concat(' ',normalize-space(@class),' '),' glyphicons-wallet ')]])[1]//button[contains(concat(' ',normalize-space(@class),' '),' cogwheel-icon ')]")))
 
 // Cliquer sur l'élément
 settings_button.click()

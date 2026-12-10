@@ -24,18 +24,6 @@ import com.kms.katalon.core.webui.driver.DriverFactory
 import login.LoginHelper as LoginHelper
 import folder.FolderName as FolderName
 
-/*
- * Scenario "Group B - access of a subfolder-only user": create a directory inside the shared
- * subfolder.
- *
- * Precondition: SubA shared with the second account as READ_WRITE.
- * Steps: log in as the second account, open SubA, create a directory via the create menu, open
- * the new directory and create a document inside it.
- * Expected: the directory and the document are created and listed; write access reaches into
- * newly created directories below the share root as well (not just the share root itself) - this
- * exercises the same permission-check code path as the SFS22 upload regression, one level deeper.
- */
-
 // create the account that will only ever have READ_WRITE access to SubA (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail
@@ -111,8 +99,6 @@ WebUI.verifyElementPresent(newDirPresent, 10)
 WebElement newDirRow = findFolder(newDirName)
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(newDirRow))
 
-// create a document inside the new directory - reaches into a folder created below the share
-// root, exercising the same permission-check code path as the SFS22 upload regression
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.verifyElementClickable(findTestObject('file_objects/text file/Page_Folders - PowerFolder/Create Text File'))
 WebUI.click(findTestObject('file_objects/text file/Page_Folders - PowerFolder/Create Text File'))

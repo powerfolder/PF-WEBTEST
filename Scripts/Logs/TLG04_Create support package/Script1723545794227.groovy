@@ -40,11 +40,9 @@ WebUI.scrollToElement(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Lo
 
 WebUI.click(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Logs'))
 
-// Support Package is now inside the diagnostics dropdown menu (logs.vm:58-76). Open the dropdown-toggle
-// first so the #logs_create_support link becomes visible/clickable.
 WebDriver drv = DriverFactory.getWebDriver()
 WebElement diagToggle = new WebDriverWait(drv, java.time.Duration.ofSeconds(15)).until(
-    ExpectedConditions.elementToBeClickable(By.xpath("//table[@id='logs_table']//a[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ') and .//*[@data-tooltip='tooltip_diagnostics']]")))
+    ExpectedConditions.elementToBeClickable(By.xpath("//table[@id='logs_table']//*[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ') and .//*[@data-tooltip='tooltip_diagnostics']]")))
 WebUI.executeJavaScript('arguments[0].click();', Arrays.asList(diagToggle))
 
 new WebDriverWait(drv, java.time.Duration.ofSeconds(10)).until(
@@ -61,10 +59,10 @@ WebUI.delay(5)
 // Nom du fichier à rechercher
 String DocName = 'Default.config'
 
-FolderFinder.findElement('//body/div[1]/div[2]/table/tbody/tr[1]')
+FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]')
 
 if (DriverFactory.getWebDriver().findElements(By.xpath(docXpath(DocName))).isEmpty()) {
-    WebElement serverFolder = FolderFinder.findElement('//body/div[1]/div[2]/table/tbody/tr[1]/td[2]//a')
+    WebElement serverFolder = FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]/td[2]//a')
 
     WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(serverFolder))
 }
@@ -87,6 +85,6 @@ WebElement findDoc(String DocName) {
 }
 
 String docXpath(String DocName) {
-    return String.format('//body/div[1]/div[2]/table/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', DocName)
+    return String.format('//table[@id=\'filelink_table\']/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', DocName)
 }
 

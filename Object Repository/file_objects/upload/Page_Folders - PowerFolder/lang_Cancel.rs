@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[2]/div/div/div[3]/button[2]</value>
+         <value>//button[@id='upload_stop_button']</value>
       </entry>
       <entry>
          <key>CSS</key>

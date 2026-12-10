@@ -104,7 +104,7 @@ WebElement findAccount(String searchKey) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//a[contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//*[self::a or self::button][contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

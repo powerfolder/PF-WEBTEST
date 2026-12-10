@@ -57,7 +57,7 @@ WebUI.delay(2)
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement userElement = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + user) + '\')]'))
+WebElement userElement = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + user) + '\')]'))
 
 boolean isUserCreated = userElement.isDisplayed()
 
@@ -101,7 +101,6 @@ WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups 
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/a_Members'))
 
-// Semantic locate: pica-taginput-input class — stable against new .pica-members-filter dropdown that shifted div positions in group.vm:156
 WebElement inputElement = driver.findElement(By.xpath("//*[@id='pica_group_accounts']//input[contains(concat(' ',normalize-space(@class),' '),' pica-taginput-input ')]"))
 
 inputElement.sendKeys(user)
@@ -140,7 +139,7 @@ WebElement findGroup(String groupName) {
         ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='groups_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"
+    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

@@ -7,11 +7,11 @@
    <selectorCollection>
       <entry>
          <key>CSS</key>
-         <value>#upload_stop_button > lang[name=&quot;button_cancel&quot;]</value>
+         <value>#upload_stop_button</value>
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>(//lang[@name='button_cancel'])[2]</value>
+         <value>//button[@id='upload_stop_button']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

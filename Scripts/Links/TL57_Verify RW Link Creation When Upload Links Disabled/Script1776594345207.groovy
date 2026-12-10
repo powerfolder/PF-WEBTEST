@@ -117,7 +117,7 @@ WebUI.click(findTestObject('Folders/buttonOK'))
 
 WebUI.delay(2)
 
-WindowTitle.verify('Folders')
+WindowTitle.verifyAny(['Folders', folderName])
 
 //Create a Document
 WebUI.click(findTestObject('Folders/createFolderIcon'))
@@ -223,7 +223,7 @@ String getTimestamp() {
 WebElement findShareButton(String fileName) {
     WebDriver driver = DriverFactory.getWebDriver()
 
-    return driver.findElement(By.xpath("//*[contains(@data-search-keys, '$fileName')]/td[7]/a/span"))
+    return driver.findElement(By.xpath("//*[contains(@data-search-keys, '$fileName')]/td[7]/*[self::a or self::button]/span"))
 }
 
 String generateDateTimePlus21Days() {

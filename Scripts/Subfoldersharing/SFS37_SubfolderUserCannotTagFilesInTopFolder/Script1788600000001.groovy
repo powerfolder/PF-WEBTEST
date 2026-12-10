@@ -125,12 +125,6 @@ WebUI.delay(2)
 List<String> chips = TagHelper.getChipTexts(subAFileName)
 WebUI.verifyEqual(chips.contains(tagText), true)
 
-// negative test: force the exact setTags request PF-PRO's own client sends
-// (POST /wapi/folders/<folderIdEnc>/<relativePath>?action=setTags&tags=<json>) directly against
-// the file that lives in the top folder, outside SubA - there is no UI path to reach it at all
-// (the top folder is completely invisible to this account), so the app's own tag-editor UI
-// cannot even be opened on it; this proves the server itself denies the write, not just that the
-// UI declines to offer it
 def forcedStatus = WebUI.executeJavaScript(
     "var xhr = new XMLHttpRequest();" +
     "xhr.open('POST', '/wapi/folders/' + arguments[0] + '/' + encodeURIComponent(arguments[1]) + " +

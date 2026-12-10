@@ -25,8 +25,8 @@ public class TagHelper {
     private static final String TAG_CHIP = "//*[contains(concat(' ',normalize-space(@class),' '),' pica-tag-chip ') and not(contains(@class,'pica-tag-chip-more'))]"
     private static final String EDITOR_INPUT_CSS = ".pica-tageditor-wrapper.pica-tageditor-inline .pica-tageditor-input"
     private static final String EDITOR_SUGGESTION_CSS = ".pica-tageditor-wrapper.pica-tageditor-inline .pica-tageditor-suggestions .pica-tageditor-suggestion"
-    private static final String ROW_MENU_TAGS_ITEM_CSS = "#files_files_table ul.conext-dropdown-menu a.files-ui-tags"
-    private static final String ACTIONBAR_TAGS_ITEM_CSS = ".pica-table-selection-context a.files-ui-tags"
+    private static final String ROW_MENU_TAGS_ITEM_CSS = "#files_files_table ul.conext-dropdown-menu .files-ui-tags"
+    private static final String ACTIONBAR_TAGS_ITEM_CSS = ".pica-table-selection-context .files-ui-tags"
     private static final String TAG_FILTER_CONTAINER_ID = "pica_op_filter_chips"
 
     @Keyword
@@ -92,7 +92,7 @@ public class TagHelper {
 
     @Keyword
     static void openRowMenu(String itemName) {
-        WebElement trigger = findRow(itemName).findElement(By.xpath("./td[6]/div/a/a"))
+        WebElement trigger = findRow(itemName).findElement(By.xpath("./td[6]/div/*[self::a or self::button]/*[self::a or self::span][1]"))
         WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(trigger))
         WebUI.delay(1)
     }

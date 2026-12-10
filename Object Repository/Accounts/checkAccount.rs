@@ -10,7 +10,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//table[@id='accounts_table']//tr//td/span[@class='glyphicons glyphicons-user pica-glyph']/ancestor::td</value>
+         <value>(//table[@id='accounts_table']/tbody/tr[@data-search-keys])[1]/td[1]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

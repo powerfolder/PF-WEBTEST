@@ -59,7 +59,7 @@ WebUI.delay(2)
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement userElement = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + user) + '\')]'))
+WebElement userElement = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + user) + '\')]'))
 
 boolean isUserCreated = userElement.isDisplayed()
 
@@ -132,9 +132,45 @@ WebUiBuiltInKeywords.click(findTestObject('Groups/Page_Groups - PowerFolder/butt
 new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
     ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
 
+WebUI.refresh()
+
+WebUI.delay(3)
+
+WebUI.setText(findTestObject('Groups/Search group'), groupName)
+
 WebUI.delay(2)
 
-WebUI.delay(300)
+WebElement btnCreator = findGroup(groupName)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(btnCreator))
+
+WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/a_Edit_m'))
+
+WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/a_Members'))
+
+def creatorRowXpath = "//div[@id='pica_group_accounts']//table//tr[@data-userdata and not(contains(@data-userdata,'" + userLocalPart + "'))]"
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
+    ExpectedConditions.elementToBeClickable(By.xpath(creatorRowXpath + "//button[contains(@class,'dropdown-toggle')]")))
+
+driver.findElement(By.xpath(creatorRowXpath + "//button[contains(@class,'dropdown-toggle')]")).click()
+
+def removeOptionXpath = "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[last()]/*[self::a or self::button]"
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
+    ExpectedConditions.elementToBeClickable(By.xpath(removeOptionXpath)))
+
+driver.findElement(By.xpath(removeOptionXpath)).click()
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath(creatorRowXpath)))
+
+WebUiBuiltInKeywords.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Save'))
+
+new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
+
+WebUI.delay(5)
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 
@@ -176,7 +212,7 @@ def button_1 = driver.findElement(By.xpath(xpathAdmin))
 button_1.click()
 
 WebElement isMemberOption = driver.findElement(By.xpath(
-    "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[a[@data-dropdown-group='permission']][1]/a"))
+    "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[*[@data-dropdown-group='permission']][1]/*[self::a or self::button]"))
 
 Object hasClickHandler = WebUI.executeJavaScript(
     "var el = arguments[0]; var ev = (window.jQuery && jQuery._data) ? jQuery._data(el, 'events') : null; return !!(ev && ev.click && ev.click.length > 0);",
@@ -235,7 +271,7 @@ WebElement findGroup(String groupName) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='groups_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"
+    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

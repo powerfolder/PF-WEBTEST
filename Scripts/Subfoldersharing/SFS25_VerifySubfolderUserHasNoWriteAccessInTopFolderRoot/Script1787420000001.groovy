@@ -95,7 +95,6 @@ try {
 } catch (Exception e) {
 }
 
-// PFC-3543/PFC-3618: a stale/direct link into a top folder whose share was revoked now gets
 LocalizedText.verifyText(findTestObject('notifications_toastmessage'), 'notification_error_access_not_possible')
 WebUI.verifyMatch(WebUI.getUrl(), '.*/files$', true)
 WebUI.verifyElementNotPresent(tlfPresent, 10)

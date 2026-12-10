@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>(//div[@class='pica-notification-box alert alert-danger']/span)[2]</value>
+         <value>//*[@id='pica_form_alert_text' or (self::span and not(@class) and parent::div[contains(concat(' ',normalize-space(@class),' '),' pica-notification-box ')])]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

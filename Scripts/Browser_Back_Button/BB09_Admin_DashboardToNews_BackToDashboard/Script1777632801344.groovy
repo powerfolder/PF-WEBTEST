@@ -25,7 +25,6 @@ WebUI.click(findTestObject('News_User/Page_News - PowerFolder/News'))
 
 WebUI.delay(2)
 
-// Verify Activity page (page was renamed from "News" — activity.vm:1 sets TITLE = "Activity - $skinTitle")
 WindowTitle.verify('Activity')
 
 // Browser back button

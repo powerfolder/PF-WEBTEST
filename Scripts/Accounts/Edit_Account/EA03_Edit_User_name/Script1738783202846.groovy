@@ -61,7 +61,7 @@ WebUI.refresh()
 
 WebUI.delay(2)
 
-String dynamicXPath = ('//*[contains(@data-search-keys, \'' + emailId) + '\')]/td[2]/a'
+String dynamicXPath = ('//*[contains(@data-search-keys, \'' + emailId) + '\')]/td[2]/*[self::a or self::button]'
 
 try {
     // 🔹 Get the WebDriver instance
@@ -97,7 +97,7 @@ WebElement findAccount(String searchKey) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//a[contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//*[self::a or self::button][contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

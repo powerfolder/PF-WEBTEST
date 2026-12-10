@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div/div/main/div[3]/div/div/div[3]/div/span[1]</value>
+         <value>//span[@id='upload_file']</value>
       </entry>
       <entry>
          <key>CSS</key>
