@@ -25,6 +25,8 @@ import java.awt.datatransfer.DataFlavor as DataFlavor
 import org.openqa.selenium.support.ui.WebDriverWait as WebDriverWait
 import org.openqa.selenium.support.ui.ExpectedConditions as ExpectedConditions
 import credentials.CredentialsManager as CredentialsManager
+import login.LoginHelper as LoginHelper
+import helpers.WindowTitle as WindowTitle
 
 WebUI.callTestCase(findTestCase('Links/pre_test/import pdf'), [:], FailureHandling.STOP_ON_FAILURE)
 
@@ -63,7 +65,7 @@ WebUI.switchToWindowIndex(1)
 WebUI.verifyNotEqual(WebUI.getWindowTitle(), '', FailureHandling.CONTINUE_ON_FAILURE)
 
 // Vérification du titre de la fenêtre
-assert WebUI.getWindowTitle().equals('Link - PowerFolder')
+WindowTitle.verify('Link')
 
 WebUI.verifyElementNotPresent(findTestObject('Links/Page_Link - PowerFolder/pdf_Download'), 2)
 
@@ -72,9 +74,7 @@ WebUI.delay(2)
 WebUI.switchToWindowIndex(0)
 
 // Log admin back in to verify the link settings
-WebUI.setText(findTestObject('Login/inputEmail'), CredentialsManager.getAdminUsername())
-
-WebUI.setText(findTestObject('Login/inputPassword'), CredentialsManager.getAdminPassword())
+LoginHelper.enterCredentials(CredentialsManager.getAdminUsername(), CredentialsManager.getAdminPassword())
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -93,11 +93,7 @@ WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
 WebUI.click(findTestObject('links files/Page_Folders - PowerFolder/links_config'))
 
-String iconClass = WebUI.getAttribute(findTestObject('Links/Page_Folders - PowerFolder/disable_Download_icon'), 'class')
-
-println('Icon class after click: ' + iconClass)
-
-assert iconClass.contains('glyphicons-check') : 'The icon does not contain the \'glyphicons-check\' class.'
+WebUI.verifyElementChecked(findTestObject('Links/Page_Folders - PowerFolder/disable_Download_checkbox'), 5)
 
 WebUI.delay(2)
 
@@ -106,7 +102,7 @@ WebUI.closeBrowser()
 WebElement findShareButton(String fileName) {
     WebDriver driver = DriverFactory.getWebDriver()
 
-    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]/td[7]/a/span'))
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]/td[7]/*[self::a or self::button]/span'))
 }
 
 WebElement findFolderLink(String folderName) {

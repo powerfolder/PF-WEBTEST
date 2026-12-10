@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//*[@id=&quot;pica_content&quot;]/table[1]/tbody/tr[1]/td[1]/span</value>
+         <value>(//tr[@data-search-key='avatar']/td[contains(concat(' ',normalize-space(@class),' '),' pica-column-avatar ')]/span[contains(concat(' ',normalize-space(@class),' '),' glyphicons-user ')])[1]</value>
       </entry>
       <entry>
          <key>CSS</key>

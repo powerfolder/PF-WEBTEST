@@ -22,28 +22,8 @@ import org.openqa.selenium.By
 import org.openqa.selenium.Keys
 import com.kms.katalon.core.webui.driver.DriverFactory
 import org.apache.poi.xwpf.usermodel.XWPFDocument
-
-/*
- * Scenario "Group B - access of a subfolder-only user": open a document in the online editor
- * with write access.
- *
- * Regression: the editor evaluated the TOP FOLDER permission and opened read-only for a user who
- * only has a permission on the subfolder - the same class of bug as the SFS22 upload regression
- * and the SFS23 nested-directory write check, this time in the OnlyOffice editor's own permission
- * check rather than the storage/upload precheck.
- *
- * Precondition: SubA shared with the second account as READ_WRITE, containing an editable
- * document (created here as a Word document, analogous to "Hello.docx").
- * Steps: log in as the second account, open SubA, open the document in the online editor, type
- * some text and let it save.
- * Expected: the editor opens in edit mode (not read-only); the change is saved and visible after
- * reopening.
- *
- * Edit-mode proof follows the established house pattern from TL47/TL48 (check read-only / check
- * read-write in OnlyOffice): OnlyOffice silently ignores keystrokes sent to a read-only document,
- * so typing text and then reading it back from the editor body is a reliable way to distinguish
- * edit mode from read-only, without depending on any particular read-only banner/indicator.
- */
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
 
 // create the account that will only ever have READ_WRITE access to SubA (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
@@ -58,6 +38,7 @@ String tlfName = 'SFS24_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -66,6 +47,7 @@ String subAName = 'SFS24_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -94,8 +76,7 @@ WebUI.click(findTestObject('Share/close_button_folder_share_mail'))
 // log out admin, log in as the second account
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-WebUI.setText(findTestObject('Login/inputEmail'), memberEmail)
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(memberEmail, GlobalVariable.Pass)
 WebUI.click(findTestObject('Login/loginSubmit'))
 WebUI.delay(3)
 WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -128,11 +109,6 @@ WebUI.sendKeys(findTestObject('ONLY OFFICE/editor_body'), typedText)
 WebUI.delay(2)
 WebUI.switchToDefaultContent()
 
-// close the editor tab - this disconnects the co-editing session, which is what actually starts
-// the OnlyOffice Document Server's save countdown (per OnlyOfficeBackendServlet's own comment, the
-// "ready to save" callback fires ~10s AFTER the document is closed for editing, not 10s after
-// typing) - so the wait has to happen AFTER closeWindowIndex, not before it, or the download below
-// races the save and reads back the still-unsaved original content
 WebUI.switchToWindowIndex(0)
 WebUI.closeWindowIndex(1)
 WebUI.switchToWindowIndex(0)

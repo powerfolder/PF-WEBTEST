@@ -58,6 +58,7 @@ import org.openqa.selenium.WebDriver as WebDriver
 import org.openqa.selenium.WebElement as WebElement
 import org.openqa.selenium.By as By
 import org.apache.commons.io.FileUtils as FileUtils
+import folder.FolderFinder as FolderFinder
 
 import java.nio.file.Paths as Paths
 import java.nio.file.Files as Files
@@ -65,6 +66,7 @@ import java.time.Duration
 
 import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
+import folder.FolderName as FolderName
 
 
 
@@ -80,15 +82,15 @@ WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/createFolde
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/createFolder'))
 
+GlobalVariable.folderName = FolderName.withSuffix(GlobalVariable.folderName)
+
 WebUiBuiltInKeywords.setText(findTestObject('Object Repository/Folders/inputFolderName'), GlobalVariable.folderName)
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/buttonOK'))
 
 WebUI.click(findTestObject('Object Repository/Folders/Page_Folders - PowerFolder/lang_Folders'))
 
-WebUI.delay(2)
-
-WebElement btn = findFolder(folderName)
+WebElement btn = FolderFinder.findFolder(folderName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn))
 
@@ -116,7 +118,7 @@ def createFolderIfNotExists(String folderPath) {
 def createFilesInFolder(String folderPath, int numberOfFiles) {
 	for (int i = 1; i <= numberOfFiles; i++) {
 		File file = new File(((folderPath + '/file') + i) + '.txt')
-		file.createNewFile()
+		file.text = 'TB05 test file ' + i
 	}
 }
 
@@ -171,13 +173,6 @@ WebUI.delay(3)
 // Supprimer le dossier local
 deleteFolder(folderPath)
 
-
-@Keyword
-WebElement findFolder(String folderName) {
-    WebDriver driver = DriverFactory.getWebDriver()
-
-    return driver.findElement(By.xpath(('//a[contains(text(),\'' + folderName) + '\')]'))
-}
 
 void deleteFolder(String folderPath) {
 	try {

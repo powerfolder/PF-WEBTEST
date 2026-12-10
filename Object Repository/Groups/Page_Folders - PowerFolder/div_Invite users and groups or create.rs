@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//div[@id='share_taginput']/div</value>
+         <value>//div[@id='share_taginput']//div[contains(concat(' ',normalize-space(@class),' '),' pica-taginput-tag ')]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

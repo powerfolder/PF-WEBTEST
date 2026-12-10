@@ -32,6 +32,7 @@ import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import com.kms.katalon.core.testcase.TestCaseFactory as TestCaseFactory
 import com.kms.katalon.core.testobject.ObjectRepository as ObjectRepository
+import folder.FolderFinder as FolderFinder
 
 WebUI.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
 
@@ -39,11 +40,9 @@ WebUI.scrollToElement(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Lo
 
 WebUI.click(findTestObject('1Logs/Page_Dashboard - PowerFolder/lang_Logs'))
 
-// Support Package is now inside the diagnostics dropdown menu (logs.vm:58-76). Open the dropdown-toggle
-// first so the #logs_create_support link becomes visible/clickable.
 WebDriver drv = DriverFactory.getWebDriver()
 WebElement diagToggle = new WebDriverWait(drv, java.time.Duration.ofSeconds(15)).until(
-    ExpectedConditions.elementToBeClickable(By.xpath("//table[@id='logs_table']//a[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ') and .//*[@data-tooltip='tooltip_diagnostics']]")))
+    ExpectedConditions.elementToBeClickable(By.xpath("//table[@id='logs_table']//*[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ') and .//*[@data-tooltip='tooltip_diagnostics']]")))
 WebUI.executeJavaScript('arguments[0].click();', Arrays.asList(diagToggle))
 
 new WebDriverWait(drv, java.time.Duration.ofSeconds(10)).until(
@@ -60,6 +59,14 @@ WebUI.delay(5)
 // Nom du fichier à rechercher
 String DocName = 'Default.config'
 
+FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]')
+
+if (DriverFactory.getWebDriver().findElements(By.xpath(docXpath(DocName))).isEmpty()) {
+    WebElement serverFolder = FolderFinder.findElement('//table[@id=\'filelink_table\']/tbody/tr[1]/td[2]//a')
+
+    WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(serverFolder))
+}
+
 def btn = findDoc(DocName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn))
@@ -74,11 +81,10 @@ WebUI.closeBrowser()
 
 @Keyword
 WebElement findDoc(String DocName) {
-    WebDriver driver = DriverFactory.getWebDriver()
+    return FolderFinder.findElement(docXpath(DocName))
+}
 
-    String xpath = String.format('//body/div[1]/div[2]/table/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', 
-        DocName)
-
-    return driver.findElement(By.xpath(xpath))
+String docXpath(String DocName) {
+    return String.format('//table[@id=\'filelink_table\']/tbody//*[contains(@data-search-keys, \'%s\')]/td[1]/span', DocName)
 }
 

@@ -17,6 +17,8 @@ import com.kms.katalon.core.checkpoint.Checkpoint as Checkpoint
 import com.kms.katalon.core.testobject.ConditionType as ConditionType
 import org.apache.commons.lang3.RandomStringUtils
 import org.openqa.selenium.WebElement
+import helpers.LocalizedText as LocalizedText
+import folder.FolderName as FolderName
 
 
 WebUI.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
@@ -28,6 +30,7 @@ String tlfName = 'SFS05_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -35,6 +38,7 @@ String subFolderName = 'SFS05_Sub_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subFolderName = FolderName.withSuffix(subFolderName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subFolderName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -46,8 +50,8 @@ WebElement inheritanceToggleEl = WebUI.findWebElement(findTestObject('Subfolders
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(inheritanceToggleEl))
 
 WebUI.waitForElementVisible(findTestObject('Subfoldersharing/inheritance_dialog_title'), 5)
-WebUI.verifyElementText(findTestObject('Subfoldersharing/inheritance_dialog_title'), 'Own access rights for "' + subFolderName + '"?')
-WebUI.verifyElementText(findTestObject('Subfoldersharing/inheritance_dialog_body'), 'This folder will no longer take over access rights from its parent folder. The currently effective permissions are copied as its own, so nobody loses access immediately. You can adjust them afterwards.')
+LocalizedText.verifyText(findTestObject('Subfoldersharing/inheritance_dialog_title'), 'dialog_title_interrupt_inheritance', subFolderName)
+LocalizedText.verifyText(findTestObject('Subfoldersharing/inheritance_dialog_body'), 'dialog_body_interrupt_inheritance')
 
 WebUI.click(findTestObject('Subfoldersharing/confirmation_dialog_cancel'))
 WebUI.verifyElementChecked(findTestObject('Subfoldersharing/share_inheritance_toggle'), 5)

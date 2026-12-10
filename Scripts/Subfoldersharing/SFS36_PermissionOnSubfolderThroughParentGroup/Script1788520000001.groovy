@@ -1,5 +1,6 @@
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
+import folder.FolderFinder as FolderFinder
 import internal.GlobalVariable as GlobalVariable
 import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
@@ -23,11 +24,10 @@ import org.openqa.selenium.Keys
 import org.openqa.selenium.support.ui.WebDriverWait
 import org.openqa.selenium.support.ui.ExpectedConditions
 import com.kms.katalon.core.webui.driver.DriverFactory
-
-// Group C / PFS-5510: group "Child" gets nested under group "Parent" (added as a subgroup on
-// Parent's own Members tab - the dedicated "Parents" tab is present in the DOM but deliberately
-// hidden, per PF-PRO commit 07861f9ca2). SubA is then shared only with Parent; the member is only
-// ever a direct member of Child, never of Parent and never granted anything on SubA directly.
+import helpers.LocalizedText as LocalizedText
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
+import group.GroupName as GroupName
 
 WebUI.callTestCase(findTestCase('Groups/Pre_test/add member'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userName
@@ -36,9 +36,13 @@ String childGroupName = GlobalVariable.GroupName
 String parentGroupName = 'Group_' + RandomStringUtils.randomNumeric(4)
 WebUI.click(findTestObject('Groups/Page_Dashboard - PowerFolder/lang_Groups'))
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/Create_group_button'))
+parentGroupName = GroupName.withSuffix(parentGroupName)
 WebUI.setText(findTestObject('Groups/Page_Groups - PowerFolder/input_Organizations_pica_group_name'), parentGroupName)
 WebUI.setText(findTestObject('Groups/Page_Groups - PowerFolder/textarea_Organizations_pica_group_notes'), 'create group')
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Save'))
+new WebDriverWait(DriverFactory.getWebDriver(), java.time.Duration.ofSeconds(30)).until(
+    ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@id='pica_group_dialog' and contains(concat(' ',normalize-space(@class),' '),' show ')]")))
+WebUI.delay(3)
 WebUI.refresh()
 WebUI.delay(3)
 
@@ -73,6 +77,7 @@ String tlfName = 'SFS36_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -80,6 +85,7 @@ String subAName = 'SFS36_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -94,8 +100,7 @@ WebUI.click(findTestObject('Share/close_button_folder_share_mail'))
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-WebUI.setText(findTestObject('Login/inputEmail'), memberEmail)
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(memberEmail, GlobalVariable.Pass)
 WebUI.click(findTestObject('Login/loginSubmit'))
 WebUI.delay(3)
 WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -128,7 +133,7 @@ WebUI.waitForElementPresent(uploadInput, 10)
 WebUI.uploadFile(uploadInput, renamedLocalFile.getAbsolutePath())
 
 TestObject successMsg = new TestObject('successMsg')
-successMsg.addProperty('xpath', ConditionType.EQUALS, "//*[contains(text(),'Successfully uploaded')]")
+successMsg.addProperty('xpath', ConditionType.EQUALS, "//*[" + LocalizedText.containsTextPredicate('notification_upload_completed') + "]")
 WebUI.waitForElementVisible(successMsg, 15)
 
 TestObject dangerNotification = new TestObject()
@@ -161,8 +166,7 @@ WebUI.verifyEqual(suspiciousConsoleEntries.isEmpty(), true)
 WebUI.closeBrowser()
 
 WebElement findGroup(String groupName) {
-    WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"))
+    return FolderFinder.findElement("//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span", 30)
 }
 
 WebElement findFolder(String name) {

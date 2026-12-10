@@ -30,6 +30,7 @@ import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
+import folder.FolderName as FolderName
 
 WebUiBuiltInKeywords.callTestCase(findTestCase('File/Pre_test/Create_folder'), [:], FailureHandling.STOP_ON_FAILURE)
 
@@ -45,6 +46,8 @@ WebUiBuiltInKeywords.click(findTestObject('file_objects/document/Page_Folders - 
 // Créer des sous-répertoires 1 2 3
 WebUiBuiltInKeywords.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
 
+folderName1 = FolderName.withSuffix(folderName1)
+
 WebUiBuiltInKeywords.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), 
     folderName1)
 
@@ -57,6 +60,8 @@ String folderName2 = (('Ordner_' + RandomStringUtils.randomNumeric(2)) + '_') + 
 WebUiBuiltInKeywords.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 
 WebUiBuiltInKeywords.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+
+folderName2 = FolderName.withSuffix(folderName2)
 
 WebUiBuiltInKeywords.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), 
     folderName2)
@@ -106,9 +111,24 @@ WebUiBuiltInKeywords.click(findTestObject('file_objects/document/span_paste/span
 
 WebUiBuiltInKeywords.delay(2)
 
-// Vérifier que DocName n'est plus présent dans le tableau après le déplacement 
-List<WebElement> items = findElementsInXPath(('//*[@id=\'files_files_table\']/tbody//span[contains(text(), \'' + DocName) + 
-    '\')]')
+String docXPath = ('//*[@id=\'files_files_table\']/tbody//span[contains(text(), \'' + DocName) + '\')]'
+
+assert !(findElementsInXPath(docXPath).isEmpty())
+
+WebElement subFolder1 = findFolder(folderName1)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(subFolder1))
+
+WebUiBuiltInKeywords.delay(2)
+
+WebElement subFolder2 = findFolder(folderName2)
+
+WebUiBuiltInKeywords.executeJavaScript('arguments[0].click()', Arrays.asList(subFolder2))
+
+WebUiBuiltInKeywords.delay(2)
+
+// Vérifier que DocName n'est plus présent dans le tableau après le déplacement
+List<WebElement> items = findElementsInXPath(docXPath)
 
 assert items.isEmpty()
 

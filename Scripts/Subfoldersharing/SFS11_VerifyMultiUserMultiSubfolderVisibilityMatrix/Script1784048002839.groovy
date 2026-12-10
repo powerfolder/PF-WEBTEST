@@ -1,4 +1,5 @@
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
+import folder.FolderFinder as FolderFinder
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 import internal.GlobalVariable as GlobalVariable
 import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
@@ -21,6 +22,9 @@ import org.openqa.selenium.WebElement
 import org.openqa.selenium.By
 import org.openqa.selenium.Keys
 import com.kms.katalon.core.webui.driver.DriverFactory
+import helpers.LocalizedText as LocalizedText
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
 
 
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
@@ -57,12 +61,14 @@ String tlfName = 'SFS11_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
 String subAName = 'SFS11_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -78,6 +84,7 @@ WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(tlfRow))
 String subBName = 'SFS11_SubB_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subBName = FolderName.withSuffix(subBName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subBName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -87,7 +94,7 @@ WebElement inheritanceToggleEl = WebUI.findWebElement(findTestObject('Subfolders
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(inheritanceToggleEl))
 WebUI.waitForElementVisible(findTestObject('Subfoldersharing/inheritance_dialog_title'), 5)
 WebUI.click(findTestObject('Subfoldersharing/inheritance_dialog_ok'))
-WebUI.verifyElementText(findTestObject('notifications_toastmessage'), '"' + subBName + '" now has its own access rights.')
+LocalizedText.verifyText(findTestObject('notifications_toastmessage'), 'notification_inheritance_interrupted', subBName)
 
 TestObject shareTableLoading = new TestObject()
 shareTableLoading.addProperty('xpath', ConditionType.EQUALS, "//table[@id='share_table']//tr[contains(@class,'pica-table-loading')]")
@@ -143,8 +150,7 @@ WebUI.closeBrowser()
 void logoutAndLoginAs(String email) {
     WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
     WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-    WebUI.setText(findTestObject('Login/inputEmail'), email)
-    WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+    LoginHelper.enterCredentials(email, GlobalVariable.Pass)
     WebUI.click(findTestObject('Login/loginSubmit'))
     WebUI.delay(3)
     WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -161,10 +167,10 @@ void acceptInvitation(String name) {
 
 WebElement findFolder(String name) {
     WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//td[2]/span/a[contains(text(),'" + name + "')]"))
+    return FolderFinder.findElement("//td[2]/span/a[contains(text(),'" + name + "')]")
 }
 
 WebElement findRow(String name) {
     WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//*[contains(@data-search-keys, '" + name + "')]/td[1]/span"))
+    return FolderFinder.findElement("//*[contains(@data-search-keys, '" + name + "')]/td[1]/span")
 }

@@ -28,6 +28,9 @@ import org.openqa.selenium.support.ui.WebDriverWait as WebDriverWait
 import java.time.Duration as Duration
 import java.util.Arrays as Arrays
 import credentials.CredentialsManager as CredentialsManager
+import login.LoginHelper as LoginHelper
+import helpers.WindowTitle as WindowTitle
+import folder.FolderName as FolderName
 
 int uploadWaitSeconds = 600
 
@@ -64,11 +67,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang
 
 WebUI.delay(2)
 
-WebUI.setText(findTestObject('Login/inputEmail'), GlobalVariable.userEmail)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(GlobalVariable.userEmail, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -82,6 +81,8 @@ WebUI.delay(2)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 
 WebUI.click(findTestObject('Folders/createFolder'))
+
+folderName = FolderName.withSuffix(folderName)
 
 WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
@@ -127,15 +128,13 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang
 WebUI.delay(2)
 
 // --- Log back in as admin ---
-WebUI.setText(findTestObject('Login/inputEmail'), CredentialsManager.getAdminUsername())
-
-WebUI.setText(findTestObject('Login/inputPassword'), CredentialsManager.getAdminPassword())
+LoginHelper.enterCredentials(CredentialsManager.getAdminUsername(), CredentialsManager.getAdminPassword())
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
 WebUI.delay(2)
 
-assert WebUI.getWindowTitle().equals('Dashboard - PowerFolder')
+WindowTitle.verify('Dashboard')
 
 WebUI.click(findTestObject('LeftNavigationIcons/account'))
 
@@ -197,11 +196,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang
 
 WebUI.delay(2)
 
-WebUI.setText(findTestObject('Login/inputEmail'), GlobalVariable.userEmail)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(GlobalVariable.userEmail, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -317,7 +312,7 @@ WebElement findAccount(String searchKey) {
     new WebDriverWait(driver, Duration.ofSeconds(10)).until(
         ExpectedConditions.presenceOfElementLocated(By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//a[contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + searchKey + "') or .//*[self::a or self::button][contains(@title,'" + searchKey + "') or contains(text(),'" + searchKey + "')]]/td[1]/span"
 
     return driver.findElement(By.xpath(xp))
 }

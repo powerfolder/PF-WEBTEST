@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div/div/main/div[2]/div/div/div[2]/div[4]/div[2]/table/tbody/tr[1]/td[3]/div/button</value>
+         <value>(//div[@id='pica_group_accounts']//tr[contains(@data-userdata,'&quot;isSubgroup&quot;:true')]//button[contains(concat(' ',normalize-space(@class),' '),' dropdown-toggle ')])[1]</value>
       </entry>
       <entry>
          <key>BASIC</key>

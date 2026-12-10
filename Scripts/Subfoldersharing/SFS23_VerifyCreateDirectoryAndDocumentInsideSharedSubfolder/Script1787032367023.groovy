@@ -21,18 +21,8 @@ import org.openqa.selenium.WebElement
 import org.openqa.selenium.By
 import org.openqa.selenium.Keys
 import com.kms.katalon.core.webui.driver.DriverFactory
-
-/*
- * Scenario "Group B - access of a subfolder-only user": create a directory inside the shared
- * subfolder.
- *
- * Precondition: SubA shared with the second account as READ_WRITE.
- * Steps: log in as the second account, open SubA, create a directory via the create menu, open
- * the new directory and create a document inside it.
- * Expected: the directory and the document are created and listed; write access reaches into
- * newly created directories below the share root as well (not just the share root itself) - this
- * exercises the same permission-check code path as the SFS22 upload regression, one level deeper.
- */
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
 
 // create the account that will only ever have READ_WRITE access to SubA (also logs in as admin)
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
@@ -47,6 +37,7 @@ String tlfName = 'SFS23_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -55,6 +46,7 @@ String subAName = 'SFS23_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -69,8 +61,7 @@ WebUI.click(findTestObject('Share/close_button_folder_share_mail'))
 // log out admin, log in as the second account
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-WebUI.setText(findTestObject('Login/inputEmail'), memberEmail)
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(memberEmail, GlobalVariable.Pass)
 WebUI.click(findTestObject('Login/loginSubmit'))
 WebUI.delay(3)
 WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -92,6 +83,7 @@ String newDirName = 'SFS23_dir_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+newDirName = FolderName.withSuffix(newDirName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), newDirName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -107,8 +99,6 @@ WebUI.verifyElementPresent(newDirPresent, 10)
 WebElement newDirRow = findFolder(newDirName)
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(newDirRow))
 
-// create a document inside the new directory - reaches into a folder created below the share
-// root, exercising the same permission-check code path as the SFS22 upload regression
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.verifyElementClickable(findTestObject('file_objects/text file/Page_Folders - PowerFolder/Create Text File'))
 WebUI.click(findTestObject('file_objects/text file/Page_Folders - PowerFolder/Create Text File'))

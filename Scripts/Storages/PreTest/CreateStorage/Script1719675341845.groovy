@@ -35,7 +35,7 @@ WebUI.click(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder
 WebUI.click(findTestObject('Storage/Page_Storage - PowerFolder/a_Delete_pica-glyph-box'))
 
 WebUI.setText(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/input_Create a new Storage_pencil'),
-	GlobalVariable.StorageName)
+	'C:\\temp\\' + GlobalVariable.StorageName)
 
 WebUI.click(findTestObject('Object Repository/Storage/Page_Storage - PowerFolder/button_Ok'))
 

@@ -1,4 +1,5 @@
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
+import folder.FolderFinder as FolderFinder
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 import internal.GlobalVariable as GlobalVariable
 import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
@@ -22,6 +23,8 @@ import org.openqa.selenium.By
 import org.openqa.selenium.Keys
 import com.kms.katalon.core.webui.driver.DriverFactory
 import tags.TagHelper as TagHelper
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
 
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail
@@ -33,6 +36,7 @@ String tlfName = 'SFS37_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -55,6 +59,7 @@ String subAName = 'SFS37_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -93,8 +98,7 @@ String tlfFolderIdEnc = tlfUrl.substring(tlfUrl.lastIndexOf('/') + 1)
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-WebUI.setText(findTestObject('Login/inputEmail'), memberEmail)
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(memberEmail, GlobalVariable.Pass)
 WebUI.click(findTestObject('Login/loginSubmit'))
 WebUI.delay(3)
 WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -121,12 +125,6 @@ WebUI.delay(2)
 List<String> chips = TagHelper.getChipTexts(subAFileName)
 WebUI.verifyEqual(chips.contains(tagText), true)
 
-// negative test: force the exact setTags request PF-PRO's own client sends
-// (POST /wapi/folders/<folderIdEnc>/<relativePath>?action=setTags&tags=<json>) directly against
-// the file that lives in the top folder, outside SubA - there is no UI path to reach it at all
-// (the top folder is completely invisible to this account), so the app's own tag-editor UI
-// cannot even be opened on it; this proves the server itself denies the write, not just that the
-// UI declines to offer it
 def forcedStatus = WebUI.executeJavaScript(
     "var xhr = new XMLHttpRequest();" +
     "xhr.open('POST', '/wapi/folders/' + arguments[0] + '/' + encodeURIComponent(arguments[1]) + " +
@@ -141,10 +139,10 @@ WebUI.closeBrowser()
 
 WebElement findFolder(String name) {
     WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//td[2]/span/a[contains(text(),'" + name + "')]"))
+    return FolderFinder.findElement("//td[2]/span/a[contains(text(),'" + name + "')]")
 }
 
 WebElement findRow(String name) {
     WebDriver driver = DriverFactory.getWebDriver()
-    return driver.findElement(By.xpath("//*[contains(@data-search-keys, '" + name + "')]/td[1]/span"))
+    return FolderFinder.findElement("//*[contains(@data-search-keys, '" + name + "')]/td[1]/span")
 }

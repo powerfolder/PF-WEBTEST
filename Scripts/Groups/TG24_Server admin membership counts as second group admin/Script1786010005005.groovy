@@ -32,6 +32,8 @@ import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import com.kms.katalon.core.testobject.ConditionType as ConditionType
 import credentials.CredentialsManager as CredentialsManager
+import login.LoginHelper as LoginHelper
+import group.GroupName as GroupName
 
 WebUiBuiltInKeywords.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
 
@@ -58,7 +60,7 @@ WebUI.delay(2)
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement user1Element = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + user1) + '\')]'))
+WebElement user1Element = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + user1) + '\')]'))
 
 WebUiBuiltInKeywords.verifyEqual(user1Element.isDisplayed(), true)
 
@@ -67,17 +69,15 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), user1)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(user1, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
 WebUI.delay(3)
 
 String groupName = 'Group_' + RandomStringUtils.randomNumeric(4)
+
+groupName = GroupName.withSuffix(groupName)
 
 GlobalVariable.GroupName = groupName
 
@@ -138,11 +138,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), CredentialsManager.getAdminUsername())
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), CredentialsManager.getAdminPassword())
+LoginHelper.enterCredentials(CredentialsManager.getAdminUsername(), CredentialsManager.getAdminPassword())
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -196,11 +192,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), user1)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(user1, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -214,7 +206,7 @@ WebUI.setText(findTestObject('Groups/Search group'), GlobalVariable.GroupName)
 
 WebUI.delay(2)
 
-def rowMenuXpath = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "')]//a[@role='button' and contains(@class,'dropdown-toggle')]"
+def rowMenuXpath = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "')]//*[contains(@class,'dropdown-toggle')]"
 
 new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(
     ExpectedConditions.presenceOfElementLocated(By.xpath(rowMenuXpath)))
@@ -223,7 +215,7 @@ WebElement rowMenuButton = driver.findElement(By.xpath(rowMenuXpath))
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(rowMenuButton))
 
-def leaveLinkXpath = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "')]//a[contains(@class,'groups_leave')]"
+def leaveLinkXpath = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "')]//*[contains(@class,'groups_leave')]"
 
 new WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
     ExpectedConditions.elementToBeClickable(By.xpath(leaveLinkXpath)))
@@ -252,11 +244,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), CredentialsManager.getAdminUsername())
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), CredentialsManager.getAdminPassword())
+LoginHelper.enterCredentials(CredentialsManager.getAdminUsername(), CredentialsManager.getAdminPassword())
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -283,6 +271,6 @@ WebElement findGroup(String groupName) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='groups_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"
+    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }

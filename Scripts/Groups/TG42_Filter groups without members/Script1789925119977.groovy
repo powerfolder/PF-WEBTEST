@@ -33,6 +33,7 @@ import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import org.openqa.selenium.interactions.Actions as Actions
 import com.kms.katalon.core.llm.keyword.LlmKeywords as LLM
 import com.kms.katalon.core.testobject.ConditionType
+import group.GroupName as GroupName
 
 WebUI.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
 
@@ -44,6 +45,8 @@ WebUI.click(findTestObject('Object Repository/Groups/Page_Dashboard - PowerFolde
 
 WebUI.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/Create_group_button'))
 
+groupName_1 = GroupName.withSuffix(groupName_1)
+
 WebUI.setText(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/input_Organizations_pica_group_name'), 
     groupName_1)
 
@@ -54,12 +57,11 @@ WebUI.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/b
 
 WebUI.delay(2)
 
-// precondition: the new group is listed without filter
 findGroup(groupName_1)
 
 TestObject optionWithoutMembers = new TestObject('option_without_members')
 
-optionWithoutMembers.addProperty('xpath',ConditionType.EQUALS,"//div[@id='pica_groups_filter']//a[normalize-space(.)='Without members']")
+optionWithoutMembers.addProperty('xpath',ConditionType.EQUALS,"//div[@id='pica_groups_filter']//li/*[self::a or self::button][normalize-space(.)='Without members']")
 
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/dropdown_groups'))
 
@@ -67,10 +69,6 @@ WebUI.waitForElementClickable(optionWithoutMembers, 10)
 
 WebUI.click(optionWithoutMembers)
 
-/*
- * A new group always has its creator as member,
- * so the "Without members" filter must hide it.
- */
 waitForGroupsLoaded()
 
 WebDriver driver = DriverFactory.getWebDriver()
@@ -94,9 +92,6 @@ WebElement findGroup(String Groupname) {
     return new WebDriverWait(driver, java.time.Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(By.xpath(rowXpath)))
 }
 
-/*
- * The filter clears the table and shows a spinner row until the groups are fetched.
- */
 void waitForGroupsLoaded() {
     WebDriver driver = DriverFactory.getWebDriver()
 

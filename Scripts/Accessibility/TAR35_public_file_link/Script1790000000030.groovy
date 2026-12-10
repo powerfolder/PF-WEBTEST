@@ -23,6 +23,7 @@ import java.nio.file.Files as Files
 import java.nio.file.Path as Path
 import java.nio.file.Paths as Paths
 import static helpers.Helper.getRandomFolderName
+import folder.FolderName as FolderName
 
 // Follows the same create-folder -> upload -> share -> create-link uploads a generic .bin file
 // navigates to the public getlink page. 
@@ -37,6 +38,8 @@ WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+
+folderName = FolderName.withSuffix(folderName)
 
 WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
@@ -85,11 +88,10 @@ WebUI.click(findTestObject('LinksTable/close links config button'))
 
 WebUI.click(findTestObject('Links/Page_Dashboard - PowerFolder/lang_Links'))
 
-WebElement btn1 = findShareButton(fileName)
+WebElement btn1 = findVisitButton(fileName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
-// The share icon in the Links table opens the public getlink.vm page in a new window.
 WebUI.switchToWindowIndex(1)
 
 WebUI.delay(3)
@@ -128,5 +130,11 @@ void deleteGenericBinaryFile(String filePath) {
 WebElement findShareButton(String name) {
 	WebDriver driver = DriverFactory.getWebDriver()
 
-	return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]/td[7]/a/span'))
+	return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]/td[7]/*[self::a or self::button]/span'))
+}
+
+WebElement findVisitButton(String name) {
+    WebDriver driver = DriverFactory.getWebDriver()
+
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]//button[contains(concat(\' \',normalize-space(@class),\' \'),\' pica-action-link \')]'))
 }

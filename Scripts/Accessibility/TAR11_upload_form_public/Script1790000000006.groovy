@@ -17,8 +17,6 @@ import com.kms.katalon.core.checkpoint.Checkpoint as Checkpoint
 import java.awt.Toolkit as Toolkit
 import java.awt.datatransfer.DataFlavor as DataFlavor
 
-// Reuses the existing Upload-form fixture (Test Cases/Upload form/Pre_Test) to reach the
-// public, unauthenticated upload form page (uploadForm.vm) that end recipients see.
 WebUI.callTestCase(findTestCase('Upload form/Pre_Test/Creat_Folder'), [:], FailureHandling.STOP_ON_FAILURE)
 
 WebUI.verifyElementClickable(findTestObject('1Upload_Form/Page_Folders - PowerFolder/button_Create upload form'))

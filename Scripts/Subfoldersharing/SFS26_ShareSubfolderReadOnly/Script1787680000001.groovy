@@ -21,6 +21,8 @@ import org.openqa.selenium.WebElement
 import org.openqa.selenium.By
 import org.openqa.selenium.Keys
 import com.kms.katalon.core.webui.driver.DriverFactory
+import login.LoginHelper as LoginHelper
+import folder.FolderName as FolderName
 
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 String memberEmail = GlobalVariable.userEmail
@@ -32,6 +34,7 @@ String tlfName = 'SFS26_' + RandomStringUtils.randomAlphanumeric(6)
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+tlfName = FolderName.withSuffix(tlfName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), tlfName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 
@@ -39,6 +42,7 @@ String subAName = 'SFS26_SubA_' + RandomStringUtils.randomAlphanumeric(6)
 
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Create_Itemes_Insid_a_folder'))
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/Create_folder_insid_folder'))
+subAName = FolderName.withSuffix(subAName)
 WebUI.setText(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/set_folder_name'), subAName)
 WebUI.click(findTestObject('file_objects/document/Page_Folders - PowerFolder/Page_Folders - PowerFolder/button_Ok'))
 
@@ -64,8 +68,7 @@ WebUI.click(findTestObject('Share/close_button_folder_share_mail'))
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon_account'))
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
-WebUI.setText(findTestObject('Login/inputEmail'), memberEmail)
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(memberEmail, GlobalVariable.Pass)
 WebUI.click(findTestObject('Login/loginSubmit'))
 WebUI.delay(3)
 WebUI.click(findTestObject('LeftNavigationIcons/folders'))
@@ -118,8 +121,9 @@ WebUI.verifyElementNotPresent(uploadedFilePresent, 10)
 
 String forcedDirName = 'SFS26_Denied_' + RandomStringUtils.randomAlphanumeric(6)
 
-WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > a').click()", null)
+WebUI.executeJavaScript("document.querySelector('#pica-files-create-dropdown li.files-ui-create-dir > :is(a, button)').click()", null)
 WebUI.waitForElementVisible(findTestObject('Folders/inputFolderName'), 5)
+forcedDirName = FolderName.withSuffix(forcedDirName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), forcedDirName)
 WebUI.click(findTestObject('Folders/buttonOK'))
 WebUI.delay(3)
@@ -141,23 +145,23 @@ try {
 WebUI.verifyEqual(suspiciousConsoleEntries.isEmpty(), false)
 
 WebElement docRowToggle = WebUI.findWebElement(findTestObject('file_objects/document/Page_Open - PowerFolder/file_manage'), 5)
-WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('a.dropdown-toggle').click()", Arrays.asList(docRowToggle))
+WebUI.executeJavaScript("arguments[0].closest('tr').querySelector('.dropdown-toggle').click()", Arrays.asList(docRowToggle))
 WebUI.delay(1)
 
 TestObject rowRenameOption = new TestObject()
-rowRenameOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-rename ')]")
+rowRenameOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-rename ')]")
 WebUI.verifyElementNotPresent(rowRenameOption, 5)
 
 TestObject rowCutOption = new TestObject()
-rowCutOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-cut ')]")
+rowCutOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-cut ')]")
 WebUI.verifyElementNotPresent(rowCutOption, 5)
 
 TestObject rowDeleteOption = new TestObject()
-rowDeleteOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-delete ')]")
+rowDeleteOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-delete ')]")
 WebUI.verifyElementNotPresent(rowDeleteOption, 5)
 
 TestObject rowDownloadOption = new TestObject()
-rowDownloadOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//a[contains(concat(' ',normalize-space(@class),' '),' files-ui-download ')]")
+rowDownloadOption.addProperty('xpath', ConditionType.EQUALS, "//table[@id='files_files_table']//ul[contains(@class,'conext-dropdown-menu')]//*[contains(concat(' ',normalize-space(@class),' '),' files-ui-download ')]")
 WebUI.verifyElementPresent(rowDownloadOption, 5)
 
 WebUI.closeBrowser()

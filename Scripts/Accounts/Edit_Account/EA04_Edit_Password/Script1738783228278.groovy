@@ -21,6 +21,7 @@ import com.kms.katalon.core.testdata.TestData as TestData
 import com.kms.katalon.core.testobject.TestObject as TestObject
 import com.kms.katalon.core.checkpoint.Checkpoint as Checkpoint
 import org.apache.commons.lang3.RandomStringUtils as RandomStringUtils
+import login.LoginHelper as LoginHelper
 
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 
@@ -53,11 +54,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), GlobalVariable.userEmail)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), NewPassword)
+LoginHelper.enterCredentials(GlobalVariable.userEmail, NewPassword)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -74,7 +71,7 @@ WebElement findAccount(String searchKey) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//a[contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//*[self::a or self::button][contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

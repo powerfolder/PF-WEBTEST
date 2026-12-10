@@ -30,6 +30,7 @@ import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
+import folder.FolderName as FolderName
 
 // Déclaration de la variable globale folderName
 GlobalVariable.folderName = ('folder_' + RandomStringUtils.randomNumeric(4))
@@ -42,13 +43,15 @@ WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/createFolde
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/createFolder'))
 
+GlobalVariable.folderName = FolderName.withSuffix(GlobalVariable.folderName)
+
 WebUiBuiltInKeywords.setText(findTestObject('Object Repository/Folders/inputFolderName'), GlobalVariable.folderName)
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Folders/buttonOK'))
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement folder = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + folderName) + '\')]'))
+WebElement folder = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + folderName) + '\')]'))
 
 boolean isFolderCreated = folder.isDisplayed()
 

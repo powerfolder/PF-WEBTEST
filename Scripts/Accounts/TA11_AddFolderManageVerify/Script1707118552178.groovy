@@ -45,7 +45,7 @@ try {
 	WebUI.delay(1)
 	ClickOnAccount.click()
 } catch (Exception e) {
-	WebElement ClickOnAccount = driver.findElement(By.xpath("//a[@class='pica-name' and @data-original-title ='${emailId}']"))
+	WebElement ClickOnAccount = driver.findElement(By.xpath("//*[contains(concat(' ',normalize-space(@class),' '),' pica-name ') and (@title='${emailId}' or @data-bs-original-title='${emailId}')]"))
 	WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(ClickOnAccount))
 }
 
@@ -67,9 +67,11 @@ String expectedText = 'account updated'
 WebUI.verifyEqual(actualText.contains(expectedText), true, FailureHandling.CONTINUE_ON_FAILURE)
 
 WebUI.setText(ObjectRepository.findTestObject('Accounts/inputAccountSearch'), firstName)
-WebUI.waitForElementClickable(ObjectRepository.findTestObject('Accounts/checkAccount'), 10, FailureHandling.OPTIONAL)
-WebUI.scrollToElement(ObjectRepository.findTestObject('Accounts/checkAccount'), 10) // Scroll to the element
-WebUI.click(ObjectRepository.findTestObject('Accounts/checkAccount'))
+WebUI.sendKeys(ObjectRepository.findTestObject('Accounts/inputAccountSearch'), Keys.chord(Keys.ENTER))
+WebUI.delay(4)
+
+WebElement accountRow = findAccount(emailId)
+WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(accountRow))
 WebUI.click(ObjectRepository.findTestObject('Accounts/DeleteButton'))
 WebUI.delay(2)
 
@@ -99,4 +101,17 @@ String generateRandomEmail() {
 String generateRandomPhoneNumber() {
 	Random random = new Random()
 	return String.format('(%03d) %03d-%04d', random.nextInt(1000), random.nextInt(1000), random.nextInt(10000))
+}
+
+WebElement findAccount(String searchKey) {
+    WebDriver driver = DriverFactory.getWebDriver()
+
+    String key = searchKey.contains('@') ? searchKey.substring(0, searchKey.indexOf('@')) : searchKey
+
+    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10)).until(
+        org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
+            By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
+
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//*[self::a or self::button][contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
+    return driver.findElement(By.xpath(xp))
 }

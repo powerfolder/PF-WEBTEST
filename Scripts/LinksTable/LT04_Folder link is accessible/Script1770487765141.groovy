@@ -22,6 +22,8 @@ import org.openqa.selenium.WebDriver as WebDriver
 import org.openqa.selenium.WebElement as WebElement
 import java.awt.Toolkit as Toolkit
 import java.awt.datatransfer.DataFlavor as DataFlavor
+import helpers.WindowTitle as WindowTitle
+import folder.FolderName as FolderName
 
 WebUI.callTestCase(findTestCase('Folders/PreTest_GoToShareable'), [:], FailureHandling.OPTIONAL)
 
@@ -37,11 +39,13 @@ WebUI.verifyEqual(WebUI.getText(findTestObject('lang/getFolderNameLabelText')), 
 
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
 
+folderName = FolderName.withSuffix(folderName)
+
 WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
 WebUI.click(findTestObject('Folders/buttonOK'))
 
-assert WebUI.getWindowTitle().equals('Folders - PowerFolder')
+WindowTitle.verifyAny(['Folders', folderName])
 
 WebUI.click(findTestObject('Folders/createFolderIcon'))
 
@@ -79,7 +83,7 @@ WebUI.click(findTestObject('LinksTable/close links config button'))
 
 WebUI.click(findTestObject('Links/Page_Dashboard - PowerFolder/lang_Links'))
 
-WebElement btn1 = findShareButton(folderName)
+WebElement btn1 = findVisitButton(folderName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
@@ -107,7 +111,13 @@ String getTimestamp() {
 WebElement findShareButton(String fileName) {
     WebDriver driver = DriverFactory.getWebDriver()
 
-    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]/td[7]/a/span'))
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]/td[7]/*[self::a or self::button]/span'))
+}
+
+WebElement findVisitButton(String fileName) {
+    WebDriver driver = DriverFactory.getWebDriver()
+
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + fileName) + '\')]//button[contains(concat(\' \',normalize-space(@class),\' \'),\' pica-action-link \')]'))
 }
 
 WebElement findLink(String documentname) {

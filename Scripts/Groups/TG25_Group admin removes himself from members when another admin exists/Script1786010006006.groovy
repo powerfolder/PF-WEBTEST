@@ -31,6 +31,8 @@ import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as Cucumber
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
 import com.kms.katalon.core.testobject.ConditionType as ConditionType
+import login.LoginHelper as LoginHelper
+import group.GroupName as GroupName
 
 WebUiBuiltInKeywords.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
 
@@ -57,7 +59,7 @@ WebUI.delay(2)
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement user1Element = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + user1) + '\')]'))
+WebElement user1Element = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + user1) + '\')]'))
 
 WebUiBuiltInKeywords.verifyEqual(user1Element.isDisplayed(), true)
 
@@ -78,7 +80,7 @@ WebUiBuiltInKeywords.click(findTestObject('Accounts/SaveButton'))
 
 WebUI.delay(2)
 
-WebElement user2Element = driver.findElement(By.xpath(('//td/a[contains(text(),\'' + user2) + '\')]'))
+WebElement user2Element = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(),\'' + user2) + '\')]'))
 
 WebUiBuiltInKeywords.verifyEqual(user2Element.isDisplayed(), true)
 
@@ -87,17 +89,15 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), user1)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(user1, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
 WebUI.delay(3)
 
 String groupName = 'Group_' + RandomStringUtils.randomNumeric(4)
+
+groupName = GroupName.withSuffix(groupName)
 
 GlobalVariable.GroupName = groupName
 
@@ -200,7 +200,7 @@ WebElement buttonUser1Again = driver.findElement(By.xpath(xpathUser1))
 buttonUser1Again.click()
 
 WebElement removeOption = driver.findElement(By.xpath(
-    "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[last()]/a"))
+    "//div[@id='pica_group_accounts']//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ') and contains(concat(' ',normalize-space(@class),' '),' show ')]/li[last()]/*[self::a or self::button]"))
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(removeOption))
 
@@ -220,11 +220,7 @@ WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/Icon
 
 WebUI.click(findTestObject('My_Account/Overview/Page_Accounts - PowerFolder/lang_Log out'))
 
-WebUI.setText(findTestObject('Login/inputEmail'), user2)
-
-WebUI.click(findTestObject('Login/loginSubmit'))
-
-WebUI.setText(findTestObject('Login/inputPassword'), GlobalVariable.Pass)
+LoginHelper.enterCredentials(user2, GlobalVariable.Pass)
 
 WebUI.click(findTestObject('Login/loginSubmit'))
 
@@ -267,6 +263,6 @@ WebElement findGroup(String groupName) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='groups_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//a[contains(text(),'" + groupName + "')]]/td[1]/span"
+    String xp = "//table[@id='groups_table']/tbody/tr[contains(@data-search-keys,'" + groupName + "') or .//*[self::a or self::button][contains(text(),'" + groupName + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }

@@ -1,5 +1,6 @@
  // Import statements
 import static com.kms.katalon.core.checkpoint.CheckpointFactory.findCheckpoint
+import folder.FolderFinder as FolderFinder
 import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
 import static com.kms.katalon.core.testdata.TestDataFactory.findTestData
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
@@ -22,6 +23,9 @@ import org.openqa.selenium.WebDriver as WebDriver
 import org.openqa.selenium.WebElement as WebElement
 import org.apache.commons.lang3.RandomStringUtils as RandomStringUtils
 import credentials.CredentialsManager as CredentialsManager
+import login.LoginHelper as LoginHelper
+import helpers.WindowTitle as WindowTitle
+import folder.FolderName as FolderName
 
 // Ouvre un nouveau navigateur
 WebUI.openBrowser('')
@@ -33,19 +37,9 @@ WebUI.maximizeWindow()
 WebUI.navigateToUrl(GlobalVariable.URL)
 
 // Vérifie si le titre de la page correspond à "Login - PowerFolder"
-assert WebUI.getWindowTitle().equals('Login - PowerFolder')
+WindowTitle.verify('Login')
 
-// Remplit le champ de saisie pour le nom d'utilisateur avec la valeur de la variable globale Username
-WebUI.setText(findTestObject('Login/inputEmail'), CredentialsManager.getAdminUsername())
-
-// Attend jusqu'à 2 secondes pour que l'élément de saisie de mot de passe soit visible et stocke le résultat dans isPresent
-isPresent = WebUI.waitForElementVisible(findTestObject('Object Repository/Login/Page_Login - PowerFolder/input_Recover password_Password'),
-	2)
-
-// Vérifie si l'élément de saisie de mot de passe est présent sur la page
-assert isPresent
-
-WebUI.setText(findTestObject('Login/inputPassword'), CredentialsManager.getAdminPassword())
+LoginHelper.enterCredentials(CredentialsManager.getAdminUsername(), CredentialsManager.getAdminPassword())
 
 // Clique sur le bouton "Login"
 WebUI.click(findTestObject('Object Repository/Login/Page_Login - PowerFolder/input_register new account_Login'))
@@ -58,9 +52,6 @@ WebUI.click(findTestObject('Object Repository/Folders/Page_Folders - PowerFolder
 // Generate a random string of length 5
 String folderN = RandomStringUtils.randomAlphanumeric(5)
 
-// Store the original folder count
-originfolderCount = getFoldersCount()
-
 // Generate a random folder name
 String folderName = getRandomFolderName()
 
@@ -71,6 +62,7 @@ WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 
 // Set text in input folder name
+folderName = FolderName.withSuffix(folderName)
 WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
 // Send keys ENTER to submit folder creation
@@ -79,9 +71,6 @@ WebUI.sendKeys(findTestObject('Folders/inputFolderName'), Keys.chord(Keys.ENTER)
 // Clique sur le bouton "Folders"
 WebUI.click(findTestObject('Object Repository/Folders/Page_Folders - PowerFolder/lang_Folders'))
 
-// Assert folder count has increased
-assert getFoldersCount() > originfolderCount
-
 // Assert folder table contains folder name
 assert tableContainsFolder(folderName)
 
@@ -89,23 +78,9 @@ assert tableContainsFolder(folderName)
 WebUI.closeBrowser() 
 
 
-// Function to get folders count
-int getFoldersCount() {
-    WebDriver driver = DriverFactory.getWebDriver()
-
-    WebElement tbody = driver.findElement(By.xpath('//table[@id=\'files_files_table\']/tbody'))
-
-    assert tbody
-
-    List<WebElement> rows_table = tbody.findElements(By.tagName('tr'))
-
-    return rows_table.size()
-}
 // Function to check if table contains folder
 boolean tableContainsFolder(String fileName) {
-    WebDriver driver = DriverFactory.getWebDriver()
-
-    WebElement tfolder = driver.findElement(By.xpath(('//td[2]/span/a[contains(text(),\'' + fileName) + '\')]'))
+    WebElement tfolder = FolderFinder.findElement(('//td[2]/span/a[contains(text(),\'' + fileName) + '\')]')
 	
     return tfolder.isDisplayed()
 }

@@ -29,6 +29,7 @@ import java.util.Calendar as Calendar
 import java.util.Date as Date
 import org.apache.commons.lang3.RandomStringUtils as RandomStringUtils
 import java.util.Random as Random
+import group.GroupName as GroupName
 
 WebUI.callTestCase(findTestCase('Accounts/Edit_Account/pre_test/Create_Account'), [:], FailureHandling.STOP_ON_FAILURE)
 
@@ -46,6 +47,8 @@ WebUI.click(findTestObject('Accounts/Edit_Accounts - PowerFolder/Edit_account'))
 WebUI.click(findTestObject('Accounts/Edit_Accounts - PowerFolder/a_Groups'))
 
 String group_name = 'My_Group_' + RandomStringUtils.randomAlphabetic(4)
+
+group_name = GroupName.withSuffix(group_name)
 
 WebUI.setText(findTestObject('Accounts/Edit_Accounts - PowerFolder/group by name'), group_name)
 
@@ -78,7 +81,7 @@ WebElement findAccount(String searchKey) {
         org.openqa.selenium.support.ui.ExpectedConditions.presenceOfElementLocated(
             By.xpath("//table[@id='accounts_table']/tbody/tr[@id]")))
 
-    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//a[contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
+    String xp = "//table[@id='accounts_table']/tbody/tr[contains(@data-search-keys,'" + key + "') or .//*[self::a or self::button][contains(@title,'" + key + "') or contains(text(),'" + key + "')]]/td[1]/span"
     return driver.findElement(By.xpath(xp))
 }
 

@@ -13,6 +13,7 @@ import org.openqa.selenium.WebElement
 import org.openqa.selenium.support.ui.ExpectedConditions
 import org.openqa.selenium.support.ui.WebDriverWait
 import java.time.Duration
+import folder.FolderFinder
 
 import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
@@ -21,28 +22,24 @@ public class TagHelper {
 
     private static final String ROW_XPATH = "//*[contains(@data-search-keys, '%s')]"
     private static final String TAG_ADD_ICON = "//*[contains(@class,'pica-tag-add')]"
-    private static final String TAG_CHIP = "//*[contains(@class,'pica-tag-chip') and not(contains(@class,'pica-tag-chip-more'))]"
+    private static final String TAG_CHIP = "//*[contains(concat(' ',normalize-space(@class),' '),' pica-tag-chip ') and not(contains(@class,'pica-tag-chip-more'))]"
     private static final String EDITOR_INPUT_CSS = ".pica-tageditor-wrapper.pica-tageditor-inline .pica-tageditor-input"
     private static final String EDITOR_SUGGESTION_CSS = ".pica-tageditor-wrapper.pica-tageditor-inline .pica-tageditor-suggestions .pica-tageditor-suggestion"
-    private static final String ROW_MENU_TAGS_ITEM_CSS = "#files_files_table ul.conext-dropdown-menu a.files-ui-tags"
-    private static final String ACTIONBAR_TAGS_ITEM_CSS = ".pica-table-selection-context a.files-ui-tags"
+    private static final String ROW_MENU_TAGS_ITEM_CSS = "#files_files_table ul.conext-dropdown-menu .files-ui-tags"
+    private static final String ACTIONBAR_TAGS_ITEM_CSS = ".pica-table-selection-context .files-ui-tags"
     private static final String TAG_FILTER_CONTAINER_ID = "pica_op_filter_chips"
 
     @Keyword
     static WebElement findRow(String itemName) {
-        WebDriver driver = DriverFactory.getWebDriver()
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15))
-        return wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(String.format(ROW_XPATH, itemName))))
+        return FolderFinder.findElement(String.format(ROW_XPATH, itemName), 30)
     }
 
     @Keyword
     static boolean rowExistsEventually(String itemName, int timeoutSeconds = 10) {
-        WebDriver driver = DriverFactory.getWebDriver()
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds))
-            wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(String.format(ROW_XPATH, itemName))))
+            FolderFinder.findElement(String.format(ROW_XPATH, itemName), timeoutSeconds)
             return true
-        } catch (org.openqa.selenium.TimeoutException ignored) {
+        } catch (org.openqa.selenium.NoSuchElementException ignored) {
             return false
         }
     }
@@ -95,7 +92,7 @@ public class TagHelper {
 
     @Keyword
     static void openRowMenu(String itemName) {
-        WebElement trigger = findRow(itemName).findElement(By.xpath("./td[6]/div/a/a"))
+        WebElement trigger = findRow(itemName).findElement(By.xpath("./td[6]/div/*[self::a or self::button]/*[self::a or self::span][1]"))
         WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(trigger))
         WebUI.delay(1)
     }
@@ -206,11 +203,21 @@ public class TagHelper {
 
     @Keyword
     static void searchForTag(String tagText) {
+        clearSearch()
         TestObject searchInput = findTestObject('Folders/inputSearch')
         String query = tagText.contains(' ') ? ('tag:"' + tagText + '"') : ('tag:' + tagText)
         WebUI.setText(searchInput, query)
         WebUI.sendKeys(searchInput, Keys.chord(Keys.ENTER))
         WebUI.delay(2)
+    }
+
+    @Keyword
+    static void clearSearch() {
+        List<WebElement> clear = DriverFactory.getWebDriver().findElements(By.id('pica_action_search_clear'))
+        if (!clear.isEmpty() && clear[0].isDisplayed()) {
+            WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(clear[0]))
+            WebUI.delay(2)
+        }
     }
 
     @Keyword
@@ -229,10 +236,11 @@ public class TagHelper {
 
     @Keyword
     static void filterByTag(String tagText) {
-        WebDriver driver = DriverFactory.getWebDriver()
-        WebElement chip = driver.findElement(By.xpath(
-            "//*[contains(@class,'pica-tag-chip') and not(contains(@class,'pica-tag-chip-more')) and normalize-space(text())='" + tagText + "']"
-        ))
+        WebElement chip = FolderFinder.findElement(
+            "//*[contains(@class,'pica-tag-chip') and not(contains(@class,'pica-tag-chip-more')) and normalize-space(text())='" + tagText + "']",
+            30
+        )
+        WebUI.executeJavaScript('arguments[0].scrollIntoView({block:"center"})', Arrays.asList(chip))
         chip.click()
         WebUI.delay(1)
     }

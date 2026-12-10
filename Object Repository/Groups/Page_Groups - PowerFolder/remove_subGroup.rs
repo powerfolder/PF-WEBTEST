@@ -7,8 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//div[2]/div/div/main/div[2]/div/div/div[2]/div[4]/div[2]/table/tbody/tr[1]/td[3]/div/ul/li[2]/a&#xd;
-</value>
+         <value>(//div[@id='pica_group_accounts']//tr[contains(@data-userdata,'&quot;isSubgroup&quot;:true')]//ul[contains(concat(' ',normalize-space(@class),' '),' dropdown-menu ')]//button[contains(concat(' ',normalize-space(@class),' '),' dropdown-item ')][span[contains(concat(' ',normalize-space(@class),' '),' glyphicons-bin ')]])[1]</value>
       </entry>
       <entry>
          <key>BASIC</key>

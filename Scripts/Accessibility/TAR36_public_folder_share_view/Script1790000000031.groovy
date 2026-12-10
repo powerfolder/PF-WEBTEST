@@ -20,6 +20,7 @@ import com.kms.katalon.core.testobject.TestObject as TestObject
 import com.kms.katalon.core.checkpoint.Checkpoint as Checkpoint
 import static helpers.Helper.getRandomFolderName
 import static helpers.Helper.getRandomFileName
+import folder.FolderName as FolderName
 
 // Follows the same flow as Test Cases/LinksTable/LT04_Folder link is accessible, but
 // instead of verifying the clipboard URL, it scans the actual public folder share
@@ -33,6 +34,8 @@ WebUI.click(findTestObject('Folders/createFolderIcon'))
 WebUI.click(findTestObject('Folders/createFolder'))
 
 WebUI.verifyElementClickable(findTestObject('Folders/resetInput'), FailureHandling.CONTINUE_ON_FAILURE)
+
+folderName = FolderName.withSuffix(folderName)
 
 WebUI.setText(findTestObject('Folders/inputFolderName'), folderName)
 
@@ -74,11 +77,10 @@ WebUI.click(findTestObject('LinksTable/close links config button'))
 
 WebUI.click(findTestObject('Links/Page_Dashboard - PowerFolder/lang_Links'))
 
-WebElement btn1 = findShareButton(folderName)
+WebElement btn1 = findVisitButton(folderName)
 
 WebUI.executeJavaScript('arguments[0].click()', Arrays.asList(btn1))
 
-// The share icon in the Links table opens the public folder share view (public.vm) in a new window.
 WebUI.switchToWindowIndex(1)
 
 WebUI.delay(3)
@@ -90,5 +92,11 @@ WebUI.closeBrowser()
 WebElement findShareButton(String name) {
 	WebDriver driver = DriverFactory.getWebDriver()
 
-	return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]/td[7]/a/span'))
+	return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]/td[7]/*[self::a or self::button]/span'))
+}
+
+WebElement findVisitButton(String name) {
+    WebDriver driver = DriverFactory.getWebDriver()
+
+    return driver.findElement(By.xpath(('//*[contains(@data-search-keys, \'' + name) + '\')]//button[contains(concat(\' \',normalize-space(@class),\' \'),\' pica-action-link \')]'))
 }

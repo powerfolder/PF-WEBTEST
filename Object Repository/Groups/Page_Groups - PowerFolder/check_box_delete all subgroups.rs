@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div/div/main/div[5]/div/div/div[2]/div/input</value>
+         <value>//input[@id='pica_delete_subgroups_cb']</value>
       </entry>
       <entry>
          <key>BASIC</key>

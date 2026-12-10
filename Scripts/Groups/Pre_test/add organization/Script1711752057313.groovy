@@ -30,6 +30,8 @@ import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
+import group.GroupName as GroupName
+import organization.OrganizationName as OrganizationName
 
 
 WebUiBuiltInKeywords.callTestCase(findTestCase('Login/Pretest - Admin Login'), [('variable') : ''], FailureHandling.STOP_ON_FAILURE)
@@ -43,6 +45,8 @@ WebUiBuiltInKeywords.click(findTestObject('Organization/DropDownToggle'))
 
 WebUiBuiltInKeywords.click(findTestObject('Organization/CreateOrganization'))
 
+GlobalVariable.organisationName = OrganizationName.withSuffix(GlobalVariable.organisationName)
+
 WebUiBuiltInKeywords.setText(findTestObject('Organization/InputName'), GlobalVariable.organisationName)
 
 WebUiBuiltInKeywords.setText(findTestObject('Organization/InputMaxNumber'), '10')
@@ -55,7 +59,7 @@ WebUI.delay(2)
 
 WebDriver driver = DriverFactory.getWebDriver()
 
-WebElement organisation = driver.findElement(By.xpath(('//td/a[contains(text(), \'' + GlobalVariable.organisationName) + '\')]'))
+WebElement organisation = driver.findElement(By.xpath(('//td/*[self::a or self::button][contains(text(), \'' + GlobalVariable.organisationName) + '\')]'))
 
 boolean isOrganisationCreated = organisation.isDisplayed()
 
@@ -66,6 +70,8 @@ GlobalVariable.GroupName = ('Group_' + RandomStringUtils.randomNumeric(4))
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Dashboard - PowerFolder/lang_Groups'))
 
 WebUiBuiltInKeywords.click(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/Create_group_button'))
+
+GlobalVariable.GroupName = GroupName.withSuffix(GlobalVariable.GroupName)
 
 WebUiBuiltInKeywords.setText(findTestObject('Object Repository/Groups/Page_Groups - PowerFolder/input_Organizations_pica_group_name'), 
     GlobalVariable.GroupName)
