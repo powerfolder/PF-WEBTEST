@@ -10,7 +10,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div/div/div[3]/div/span[2]</value>
+         <value>//span[@id='upload_directory']</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

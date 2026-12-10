@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[2]/div[1]/div[2]/div[3]/table[1]/tbody/tr[6]/td[2]/span</value>
+         <value>//td[@id='profile_valid_till']/span</value>
       </entry>
       <entry>
          <key>CSS</key>

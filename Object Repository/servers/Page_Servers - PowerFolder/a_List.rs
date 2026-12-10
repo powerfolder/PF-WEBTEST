@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//table[@id='table_servers']/thead[2]/tr/th[10]/div/ul/li/*[self::a or self::button]</value>
+         <value>//table[@id='table_servers']//div[contains(concat(' ',normalize-space(@class),' '),' pica-vmtable-toggle ')]//ul//button[contains(concat(' ',normalize-space(@class),' '),' pica-vmtable-toggle-list ')]</value>
       </entry>
       <entry>
          <key>CSS</key>
