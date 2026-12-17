@@ -172,6 +172,13 @@
       <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
    </testCaseLink>
    <testCaseLink>
+      <guid>adf0a39d-ec0b-496c-99a3-2c8a1a415e6c</guid>
+      <isReuseDriver>false</isReuseDriver>
+      <isRun>true</isRun>
+      <testCaseId>Test Cases/Organization/TO08_EditOrganizationUnlimitedLimits</testCaseId>
+      <usingDataBindingAtTestSuiteLevel>true</usingDataBindingAtTestSuiteLevel>
+   </testCaseLink>
+   <testCaseLink>
       <guid>f6443b24-07f5-4077-982a-c135c2c9fd9b</guid>
       <isReuseDriver>false</isReuseDriver>
       <isRun>true</isRun>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>PFS-6179: maximum accounts and storage of an organization switch to unlimited and back, and a new organization never starts as unlimited</description>
+   <name>TO08_EditOrganizationUnlimitedLimits</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>c43885ac-d9d5-40be-bd7c-057004add69d</testCaseGuid>
+</TestCaseEntity>
