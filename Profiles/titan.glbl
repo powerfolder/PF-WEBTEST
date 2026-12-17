@@ -209,7 +209,7 @@
    </GlobalVariableEntity>
    <GlobalVariableEntity>
       <description>ONLYOFFICE Docs version under test (checked on the landing page and via DocsAPI)</description>
-      <initValue>'10.0.2'</initValue>
+      <initValue>'10.0.5'</initValue>
       <name>expectedOOVersion</name>
       <protected>false</protected>
       <valueType>STRING</valueType>
