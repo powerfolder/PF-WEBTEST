@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI12 / PFS-6196: The page after the registration has an AI card ("Ask ChatGPT or Claude about your files") with the button "Connect AI" that opens the AI page.</description>
+   <name>TAI12_RegistrationCompletedCardOpensAIPage</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>c06c18ca-66d6-4081-afb2-482ae381a325</testCaseGuid>
+</TestCaseEntity>

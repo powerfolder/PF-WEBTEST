@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI03 / PFS-6185: Seven closed entries in the order ChatGPT, Claude, Claude Code, Mistral, VS Code (GitHub Copilot), Perplexity, Other MCP clients; each opens and closes by mouse, by keyboard too; the Claude Code command contains the connector URL of this server.</description>
+   <name>TAI03_ClientStepsInOrderOpenByMouseAndKeyboard</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>ba1cd41a-0d45-490c-9792-0b261cf2646f</testCaseGuid>
+</TestCaseEntity>

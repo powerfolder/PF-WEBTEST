@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI10 / PFS-6196: Without a connected AI the file list shows the hint to the AI page; it leads to /mcp, stays away after closing and reloading; with a connected AI it is not on the page at all.</description>
+   <name>TAI10_FileListHintStaysAwayWhenClosedOrAIConnected</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>f9aadea4-ca4f-414d-bf45-f6ed89717197</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI04 / PFS-6160: The documentation link opens the user guide on *.powerfolder.com, else the server documentation of the AI connector, in a new tab; on the in-app and on the public page. A branded install without provider.url.wiki has no link (warning).</description>
+   <name>TAI04_DocumentationLinkPointsToConnectorDocs</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>25baefbb-d3e6-4aae-90e2-b49614dfb650</testCaseGuid>
+</TestCaseEntity>

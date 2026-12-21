@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI07 / PFS-6196: After an AI is connected (Katalon as OAuth client "Katalon QA"), the AI page lists it under "Connected to your account"; the link opens Profile &gt; Devices with the AI in the list.</description>
+   <name>TAI07_ConnectedAIListedAndManagedInDevices</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>388b0214-dd00-4d24-b6e8-6afb766bb18d</testCaseGuid>
+</TestCaseEntity>

@@ -29,7 +29,24 @@ public class LocalizedText {
         'notification_error_access_not_possible' : ['Access not possible. You are not authorized to open this folder.',
                                                     'Zugriff nicht möglich. Sie sind nicht berechtigt, diesen Ordner zu öffnen.'],
         'notification_upload_completed'         : ['Successfully uploaded.',
-                                                    'Erfolgreich hochgeladen.']
+                                                    'Erfolgreich hochgeladen.'],
+        // PFS-6154 / PFS-6196 / PFS-6197 / PFS-6201: AI connector
+        'label_ai'                               : ['AI',
+                                                    'KI'],
+        'label_ai_connector'                     : ['AI connector',
+                                                    'KI-Connector'],
+        'label_ai_and_apps'                      : ['AI & Apps',
+                                                    'KI & Apps'],
+        'label_ai_client_other'                  : ['Other MCP clients',
+                                                    'Andere MCP-Clients'],
+        'label_ai_connections'                   : ['Connected to your account',
+                                                    'Mit Ihrem Konto verbunden'],
+        'ai_connect_first'                       : ['Connect an AI first, then you can ask about your files here.',
+                                                    'Verbinden Sie zuerst eine KI, dann können Sie hier zu Ihren Dateien fragen.'],
+        'ai_hint_files'                          : ['Ask ChatGPT or Claude about your files',
+                                                    'Fragen Sie ChatGPT oder Claude zu Ihren Dateien'],
+        'action_connect_ai'                      : ['Connect AI',
+                                                    'KI verbinden']
     ]
 
     @Keyword

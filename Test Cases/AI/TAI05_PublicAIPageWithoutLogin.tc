@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI05 / PFS-6160, PFS-6196: /mcp opened without a login shows the plain page: logo, connector URL and steps, no menu and no example questions; it links to the clients page.</description>
+   <name>TAI05_PublicAIPageWithoutLogin</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>265fe225-9c36-4a1f-9c30-35dacd5593ec</testCaseGuid>
+</TestCaseEntity>

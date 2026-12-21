@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI01 / PFS-6196: The left menu has the entry "AI" for a user and for a server admin; it opens /mcp inside the app with menu, example questions, connector URL and the steps.</description>
+   <name>TAI01_MenuEntryAIOpensAIPageInAppForUserAndAdmin</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>2277f767-d15d-4874-9437-032b417c0ff3</testCaseGuid>
+</TestCaseEntity>
