@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI02 / PFS-6160: The read-only field shows exactly https://&lt;server&gt;/mcp and Copy puts exactly that into the clipboard.</description>
+   <name>TAI02_CopyConnectorURL</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>4a96b591-6fbc-4496-8854-5e389a3627c4</testCaseGuid>
+</TestCaseEntity>

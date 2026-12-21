@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI08 / PFS-6197: /mcp?connectFirst=true (where "Ask AI" leads without a connected AI) shows "Connect an AI first, then you can ask about your files here."; without the parameter there is no notice.</description>
+   <name>TAI08_ConnectFirstNoticeOnAIPage</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>bfc2fb5b-66f7-4bdf-b699-c13af8a236f6</testCaseGuid>
+</TestCaseEntity>

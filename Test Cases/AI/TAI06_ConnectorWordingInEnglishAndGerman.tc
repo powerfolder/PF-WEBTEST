@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI06 / PFS-6201, PFS-6196: The AI page and the clients page say "AI connector" / "KI-Connector" and "AI &amp; Apps" / "KI &amp; Apps", for a visitor (?lang=) and inside the app with the account language German; no page says "AI assistant" / "KI-Assistent".</description>
+   <name>TAI06_ConnectorWordingInEnglishAndGerman</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>0a4315eb-5e7d-4ac9-b8ac-22dffb327f52</testCaseGuid>
+</TestCaseEntity>

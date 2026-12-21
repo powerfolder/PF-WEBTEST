@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI11 / PFS-6196: Profile &gt; Devices has the button "Connect AI" that opens the AI page; /myaccount?tab=devices opens that tab.</description>
+   <name>TAI11_DevicesTabButtonConnectAIOpensAIPage</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>aff0ec4e-067e-4c1b-a0a0-828a441eaaaf</testCaseGuid>
+</TestCaseEntity>

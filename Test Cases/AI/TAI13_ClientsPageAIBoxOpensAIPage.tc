@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI13 / PFS-6154: The clients page has the row "AI &amp; Apps" with the box "AI connector"; its button "Open" leads to https://&lt;server&gt;/mcp.</description>
+   <name>TAI13_ClientsPageAIBoxOpensAIPage</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>9be06808-fbf4-4bc2-a5af-4acff3e94e14</testCaseGuid>
+</TestCaseEntity>

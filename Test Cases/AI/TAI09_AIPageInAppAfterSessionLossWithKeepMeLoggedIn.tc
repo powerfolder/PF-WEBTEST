@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>AI09 / PFS-6196: Signed in with "keep me logged in", only the session cookie deleted: /mcp still opens inside the app, not the public page.</description>
+   <name>TAI09_AIPageInAppAfterSessionLossWithKeepMeLoggedIn</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>44e528b0-89e0-44ed-955e-b5540f521223</testCaseGuid>
+</TestCaseEntity>
