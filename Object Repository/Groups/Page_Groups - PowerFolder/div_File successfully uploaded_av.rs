@@ -11,7 +11,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[3]/div</value>
+         <value>(//div[contains(concat(' ',normalize-space(@class),' '),' pica-notification ')]/div[contains(concat(' ',normalize-space(@class),' '),' pica-notification-box ') and contains(concat(' ',normalize-space(@class),' '),' alert-info ') and span[contains(concat(' ',normalize-space(@class),' '),' glyphicons-ok-sign ')]])[last()]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>

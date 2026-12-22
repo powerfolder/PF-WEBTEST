@@ -7,7 +7,7 @@
    <selectorCollection>
       <entry>
          <key>XPATH</key>
-         <value>//body/div[3]</value>
+         <value>(//div[contains(concat(' ',normalize-space(@class),' '),' pica-notification ')]/div[contains(concat(' ',normalize-space(@class),' '),' pica-notification-box ') and contains(concat(' ',normalize-space(@class),' '),' alert-info ')])[last()]</value>
       </entry>
       <entry>
          <key>CSS</key>

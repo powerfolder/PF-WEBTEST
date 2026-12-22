@@ -10,7 +10,7 @@
       </entry>
       <entry>
          <key>XPATH</key>
-         <value>//div[5]/div/span[2]</value>
+         <value>(//div[contains(concat(' ',normalize-space(@class),' '),' pica-notification ')]/div[contains(concat(' ',normalize-space(@class),' '),' pica-notification-box ') and contains(concat(' ',normalize-space(@class),' '),' alert-info ')]/span[2])[last()]</value>
       </entry>
    </selectorCollection>
    <selectorMethod>XPATH</selectorMethod>
