@@ -49,13 +49,15 @@ String fname = projDir + '/Images/group.png'
 
 WebUI.uploadFile(findTestObject('Accounts/AddFileButton'), fname)
 
-WebUI.delay(3)
+// The upload shows "File successfully uploaded" for 5 seconds only: check it right after the upload,
+// not after Close and Save
+WebUI.waitForElementVisible(findTestObject('Groups/Page_Groups - PowerFolder/div_File successfully uploaded_av'), 15)
+
+WebUI.verifyElementVisible(findTestObject('Groups/Page_Groups - PowerFolder/div_File successfully uploaded_av'))
 
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Close'))
 
 WebUI.click(findTestObject('Groups/Page_Groups - PowerFolder/button_Save'))
-
-WebUI.verifyElementVisible(findTestObject('Groups/Page_Groups - PowerFolder/div_File successfully uploaded_av'))
 
 def btn = findGroup(Groupname)
 
